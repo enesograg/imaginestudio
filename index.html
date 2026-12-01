@@ -17,7 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/full/lee-08.jpg" media="(min-aspect-ratio: 4/5)">
+  <link rel="preload" as="image" href="assets/img/full/lee-20.jpg" media="(min-aspect-ratio: 4/5)">
+  <link rel="preload" as="image" href="assets/img/tall/lee-20.jpg" media="not all and (min-aspect-ratio: 4/5)">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -56,16 +57,16 @@
 
   <main>
 
-    <!-- HERO: a short clip and every photo in turn. Phones open on the clip and use vertical cuts of the wide photos;
-         wide screens open on the photo marked data-open-wide, then the clip. Photo slides are filled in by js/main.js. -->
+    <!-- HERO: opens on the photo marked data-open, then a short clip, then every other photo in turn.
+         Phones use vertical cuts of the wide photos. Photo slides are filled in by js/main.js. -->
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
         <div class="hero-slide is-video is-port is-active">
           <img class="hs-bg" src="assets/img/hero-video-poster.jpg" alt="">
           <video class="hs-fg" muted playsinline preload="metadata" poster="assets/img/hero-video-poster.jpg" src="assets/video/hero-halloween.mp4"></video>
         </div>
-        <div class="hero-slide is-land" data-img="assets/img/full/lee-20.jpg" data-img-tall="assets/img/tall/lee-20.jpg" data-thumb="assets/img/lee-20.jpg"></div>
-        <div class="hero-slide is-port" data-img="assets/img/full/lee-08.jpg" data-thumb="assets/img/lee-08.jpg" data-open-wide></div>
+        <div class="hero-slide is-land" data-img="assets/img/full/lee-20.jpg" data-img-tall="assets/img/tall/lee-20.jpg" data-thumb="assets/img/lee-20.jpg" data-open></div>
+        <div class="hero-slide is-port" data-img="assets/img/full/lee-08.jpg" data-thumb="assets/img/lee-08.jpg"></div>
         <div class="hero-slide is-land" data-img="assets/img/full/lee-24.jpg" data-img-tall="assets/img/tall/lee-24.jpg" data-thumb="assets/img/lee-24.jpg"></div>
         <div class="hero-slide is-port" data-img="assets/img/full/lee-06.jpg" data-thumb="assets/img/lee-06.jpg"></div>
         <div class="hero-slide is-land wm-bl" data-img="assets/img/full/lee-27.jpg" data-img-tall="assets/img/tall/lee-27.jpg" data-thumb="assets/img/lee-27.jpg"></div>

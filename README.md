@@ -52,7 +52,7 @@ Originals go in `incoming/` (git-ignored, never published). The site uses resize
 
 - `assets/img/lee-NN.jpg` are gallery size (long edge 1100 px).
 - `assets/img/full/lee-NN.jpg` are lightbox size (long edge 2000 px).
-- The hero shows `assets/video/hero-halloween.mp4` (a silent seven second cut from the Halloween night ride, taken from the steadiest stretch of that video) and every photo. Phones open on the clip, then the photos. Wide screens open on the photo marked `data-open-wide` in `index.html`, then the clip, then the rest.
+- The hero opens on the photo marked `data-open` in `index.html` (Halloween at Docklands), then plays `assets/video/hero-halloween.mp4` (a silent seven second cut from the Halloween night ride, taken from the steadiest stretch of that video), then runs through every other photo. The order is the same on phones and wide screens.
 - `assets/img/tall/lee-NN.jpg` are vertical (9:16) cuts of the landscape photos, used only in the hero on phones so every slide fills the screen. Each cut is centred on the car or bike. Portrait photos need no cut.
 - Each hero photo is one `hero-slide` placeholder line in `index.html`. To add one, copy a line, set `is-land` or `is-port` to match the photo's shape, point `data-img` at the `full/` file and `data-thumb` at the gallery-size file, and for a landscape photo add `data-img-tall` with its vertical cut. The photo taken by JBP Media is left out of the hero because it is not Lee's shot.
 - `assets/img/card-*.jpg` are crops for two of the "What I shoot" cards. `assets/img/poster-*.jpg` are video stills.

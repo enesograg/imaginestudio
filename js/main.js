@@ -1,5 +1,5 @@
 /* ============================================================
-   IMAGINE STUDIO — interactions
+   LEE'S PHOTOGRAPHY: interactions
    GSAP + ScrollTrigger + Lenis + SplitType (all local vendor files)
    ============================================================ */
 (function () {
@@ -165,19 +165,38 @@
     });
   }
 
-  /* ---------- hero video (with fallback + reduced-motion respect) ---------- */
+  /* ---------- hero slideshow (photos cross-fade, the visible one drifts in slowly) ----------
+     The first slide is in the HTML and shows without JS. Later slides carry data-src /
+     data-srcset so they load after the page does and never compete with the first paint. */
   var hero = document.querySelector(".hero");
-  var heroVideo = hero ? hero.querySelector("video") : null;
-  if (hero && heroVideo) {
-    if (doc.classList.contains("no-motion")) {
-      heroVideo.removeAttribute("autoplay");
-      heroVideo.pause();
-      hero.classList.add("no-video"); /* static poster instead of looping motion */
-    } else {
-      heroVideo.addEventListener("error", function () { hero.classList.add("no-video"); }, true);
-      var src = heroVideo.querySelector("source");
-      if (src) src.addEventListener("error", function () { hero.classList.add("no-video"); });
-      heroVideo.play && heroVideo.play().catch(function () { /* autoplay blocked: poster still shows */ });
+  var slides = hero ? Array.prototype.slice.call(hero.querySelectorAll(".hero-slide")) : [];
+  if (slides.length) {
+    slides[0].classList.add("is-active");
+    if (!doc.classList.contains("no-motion")) {
+      slides[0].classList.add("is-drifting");
+      if (slides.length > 1) {
+        var currentSlide = 0;
+        var startShow = function () {
+          slides.slice(1).forEach(function (slide) {
+            slide.querySelectorAll("[data-srcset]").forEach(function (s) { s.srcset = s.getAttribute("data-srcset"); s.removeAttribute("data-srcset"); });
+            slide.querySelectorAll("img[data-src]").forEach(function (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); });
+          });
+          setInterval(function () {
+            if (document.hidden) return;
+            var next = (currentSlide + 1) % slides.length;
+            var nextImg = slides[next].querySelector("img");
+            if (nextImg && !(nextImg.complete && nextImg.naturalWidth)) return; /* not loaded yet: hold the current photo */
+            var prev = slides[currentSlide];
+            slides[next].classList.remove("is-drifting");
+            void slides[next].offsetWidth; /* restart the drift from the top */
+            slides[next].classList.add("is-active", "is-drifting");
+            prev.classList.remove("is-active");
+            setTimeout(function () { prev.classList.remove("is-drifting"); }, 1700);
+            currentSlide = next;
+          }, 6500);
+        };
+        if (document.readyState === "complete") startShow(); else window.addEventListener("load", startShow);
+      }
     }
   }
 
@@ -210,6 +229,34 @@
     } else {
       autoVideos.forEach(function (v) { v.play().catch(function () {}); });
     }
+  }
+
+  /* ---------- reels: a short muted loop plays over the poster while the tile is on screen ----------
+     The loop is a small preview file; the full video with sound opens in the lightbox on click. */
+  var reels = document.querySelectorAll(".reel[data-preview]");
+  if (reels.length && !doc.classList.contains("no-motion") && "IntersectionObserver" in window) {
+    var reelObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var reel = entry.target;
+        var v = reel.querySelector("video");
+        if (entry.isIntersecting) {
+          if (!v) {
+            v = document.createElement("video");
+            v.muted = true; v.loop = true; v.playsInline = true;
+            v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+            v.preload = "auto";
+            v.addEventListener("playing", function () { reel.classList.add("is-live"); });
+            v.src = reel.getAttribute("data-preview");
+            var poster = reel.querySelector("img");
+            reel.insertBefore(v, poster ? poster.nextSibling : reel.firstChild);
+          }
+          v.play().catch(function () {});
+        } else if (v) {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    reels.forEach(function (r) { reelObserver.observe(r); });
   }
 
   /* ---------- film players (click poster to play) ---------- */
@@ -252,7 +299,8 @@
       var f = chip.getAttribute("data-filter");
       var shown = [];
       workItems.forEach(function (item) {
-        var show = f === "all" || item.getAttribute("data-cat") === f;
+        /* data-cat can list several categories: "burnouts bikes" */
+        var show = f === "all" || (" " + (item.getAttribute("data-cat") || "") + " ").indexOf(" " + f + " ") !== -1;
         item.classList.toggle("is-hidden", !show);
         if (show) {
           shown.push(item);
@@ -268,6 +316,11 @@
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     });
   });
+  /* photos.html#burnouts opens with that filter already on */
+  var wantedFilter = (location.hash || "").replace("#", "");
+  if (wantedFilter) {
+    chips.forEach(function (c) { if (c.getAttribute("data-filter") === wantedFilter) c.click(); });
+  }
 
   /* ---------- package tabs (deep-linkable) ---------- */
   var pkgTabs = document.querySelectorAll(".pkg-tabs .chip");
@@ -311,6 +364,7 @@
       stageMedia.innerHTML = "";
       if (item.video) {
         var v = document.createElement("video");
+        if (item.src) v.poster = item.src;
         v.src = item.video;
         v.controls = true;
         v.autoplay = true;
@@ -396,20 +450,50 @@
   }
 
   /* ---------- contact form ---------- */
+  /* Three modes, picked from the form's own attributes:
+       1. action has a real Formspree id      -> posts normally
+       2. no Formspree id, data-mailto is set -> opens the visitor's email app
+       3. neither (no inbox known yet)        -> copies the enquiry so it can be pasted into an Instagram message */
   var form = document.querySelector(".contact-form");
   if (form) {
+    var formAction = form.getAttribute("action") || "";
+    var formMailto = form.getAttribute("data-mailto") || "";
+    var formUnwired = formAction.indexOf("YOUR_FORM_ID") !== -1;
+    var copyMode = formUnwired && !formMailto;
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var formStatus = form.querySelector(".form-status");
+    if (copyMode && submitBtn) submitBtn.firstChild.nodeValue = "Copy enquiry ";
+
     form.addEventListener("submit", function (e) {
-      var action = form.getAttribute("action") || "";
-      if (action.indexOf("YOUR_FORM_ID") !== -1) {
-        /* Formspree not configured yet — fall back to the visitor's email app */
-        e.preventDefault();
-        var get = function (name) { var el = form.querySelector('[name="' + name + '"]'); return el ? el.value : ""; };
-        var subject = encodeURIComponent("Project enquiry — " + (get("service") || "General"));
-        var body = encodeURIComponent(
-          "Name: " + get("name") + "\nEmail: " + get("email") + "\nPhone: " + get("phone") +
-          "\nService: " + get("service") + "\nDate: " + get("date") + "\n\n" + get("message")
-        );
-        window.location.href = "mailto:" + (form.getAttribute("data-mailto") || "hello@example.com") + "?subject=" + subject + "&body=" + body;
+      if (!formUnwired) return;
+      e.preventDefault();
+      var get = function (name) { var el = form.querySelector('[name="' + name + '"]'); return el ? el.value : ""; };
+      var text =
+        "Name: " + get("name") + "\nContact: " + get("contact") + "\nPhone: " + get("phone") +
+        "\nAbout: " + get("service") + "\nDate: " + get("date") + "\n\n" + get("message");
+      if (formMailto) {
+        window.location.href = "mailto:" + formMailto +
+          "?subject=" + encodeURIComponent("Shoot enquiry: " + (get("service") || "General")) +
+          "&body=" + encodeURIComponent(text);
+        return;
+      }
+      var finish = function (copied) {
+        if (!formStatus) return;
+        formStatus.textContent = copied
+          ? "Copied. Paste it into a message on Instagram. "
+          : "Could not copy automatically. Select your message, copy it and send it on Instagram. ";
+        var ig = form.getAttribute("data-instagram");
+        if (ig) {
+          var link = document.createElement("a");
+          link.href = ig; link.target = "_blank"; link.rel = "noopener";
+          link.className = "link-line"; link.textContent = "Open Instagram →";
+          formStatus.appendChild(link);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(false); });
+      } else {
+        finish(false);
       }
     });
   }
@@ -423,7 +507,7 @@
   /* --- curtain reveals: media un-clips upward, image settles from a slight zoom --- */
   if (motionOK && window.ScrollTrigger) {
     var clipTargets = document.querySelectorAll(
-      ".feature-media, .work-media, .film-player, .service-card, .portrait-frame, .trio figure"
+      ".feature-media, .work-media, .film-player, .service-card, .portrait-frame, .trio figure, .reel"
     );
     clipTargets.forEach(function (el) {
       el.classList.add("clip", "clip-pending");
@@ -432,10 +516,6 @@
         onEnter: function () { el.classList.remove("clip-pending"); }
       });
     });
-
-    /* hero video breathes in behind the preloader */
-    var heroMedia = document.querySelector(".hero-media");
-    if (heroMedia) gsap.fromTo(heroMedia, { scale: 1.12 }, { scale: 1, duration: 3.4, ease: "power2.out", delay: 0.55 });
 
     /* showreel band grows to full width as it scrolls into place */
     document.querySelectorAll(".reel-band").forEach(function (band) {
@@ -447,14 +527,11 @@
   }
 
   /* --- contextual cursor --- */
-  document.querySelectorAll(".film-player, .reel-band, [data-lightbox-video]").forEach(function (el) {
+  document.querySelectorAll(".film-player, .reel-band, .reel, [data-lightbox-video]").forEach(function (el) {
     if (!el.hasAttribute("data-cursor")) el.setAttribute("data-cursor", "Play");
   });
-  document.querySelectorAll(".work-item, .trio figure").forEach(function (el) {
+  document.querySelectorAll(".work-item, .trio figure, .feature-media").forEach(function (el) {
     if (!el.hasAttribute("data-cursor")) el.setAttribute("data-cursor", "View");
-  });
-  document.querySelectorAll(".feature-media").forEach(function (el) {
-    if (!el.hasAttribute("data-cursor")) el.setAttribute("data-cursor", "Watch");
   });
 
   var cursorEl = document.querySelector(".cursor");

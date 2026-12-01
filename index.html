@@ -3,22 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Imagine · Films &amp; Photography</title>
-  <meta name="description" content="Imagine is one person shooting photo & film for weddings, events, food, cars and homes. Real moments, shot like cinema.">
-  <meta property="og:title" content="Imagine · Films & Photography">
-  <meta property="og:description" content="Films & photography by one person who cares. Weddings, events, food, cars and homes.">
-  <meta property="og:image" content="assets/img/hero-poster.jpg">
+  <title>Lee’s Photography · Lowriders, bikes and street cars</title>
+  <meta name="description" content="Lee’s Photography. Lowriders, Harleys, street cars, cruises and burnouts, shot by Lee in Melbourne.">
+  <link rel="canonical" href="https://www.leesphotography.com.au/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lee’s Photography">
+  <meta property="og:title" content="Lee’s Photography · Lowriders, bikes and street cars">
+  <meta property="og:description" content="Lee’s Photography. Lowriders, Harleys, street cars, cruises and burnouts, shot by Lee in Melbourne.">
+  <meta property="og:url" content="https://www.leesphotography.com.au/">
+  <meta property="og:image" content="https://www.leesphotography.com.au/assets/img/hero-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
   <div class="preloader" aria-hidden="true">
-    <div class="preloader-word"><span>I</span><span>M</span><span>A</span><span>G</span><span>I</span><span>N</span><span>E</span></div>
+    <div class="preloader-word"><span>L</span><span>e</span><span>e</span><span>’</span><span>s</span></div>
   </div>
 
   <div class="grain" aria-hidden="true"></div>
@@ -26,13 +31,13 @@
 
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="logo"><b>Imagine</b><span>Films &amp; Photo</span></a>
+      <a href="index.html" class="logo"><b>Lee’s</b><span>Photography</span></a>
       <nav class="nav-links" aria-label="Main">
         <a href="photos.html">Photos</a>
         <a href="videos.html">Videos</a>
         <a href="packages.html">Services</a>
         <a href="about.html">About</a>
-        <a href="contact.html" class="nav-cta">Start a project</a>
+        <a href="contact.html" class="nav-cta">Book a shoot</a>
       </nav>
       <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -45,35 +50,45 @@
     <a href="packages.html">Services</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
-    <div class="mobile-meta"><span>@imagineshortfilms</span><span>Films &amp; Photography</span></div>
+    <div class="mobile-meta"><span>@leesphotography1</span><span>Melbourne</span></div>
   </div>
 
   <main>
 
-    <!-- HERO -->
+    <!-- HERO: photo slideshow. Wide screens get the landscape shots, tall phones get the portraits. -->
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
-        <video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
-          <source src="assets/video/hero-loop.mp4" type="video/mp4">
-        </video>
-        <div class="hero-fallback"></div>
+        <div class="hero-slide is-active" style="--pos: 100% 50%; --pos-m: 50% 50%">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="assets/img/full/lee-01.jpg">
+            <img src="assets/img/hero-1.jpg" alt="" fetchpriority="high">
+          </picture>
+        </div>
+        <div class="hero-slide" style="--pos: 100% 50%; --pos-m: 50% 50%">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/full/lee-04.jpg">
+            <img data-src="assets/img/hero-2.jpg" alt="">
+          </picture>
+        </div>
+        <div class="hero-slide" style="--pos: 100% 50%; --pos-m: 62% 50%">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/img/full/lee-03.jpg">
+            <img data-src="assets/img/hero-3.jpg" alt="">
+          </picture>
+        </div>
         <div class="hero-shade"></div>
       </div>
       <div class="hero-content">
-        <p class="hero-kicker" data-reveal data-delay="0.6">Imagine · Films &amp; Photography</p>
-        <h1 class="h-display hero-title" data-split data-split-delay="0.75"><span class="hl">Photos and videos,</span> <span class="hl">made with <em>care</em></span></h1>
+        <p class="hero-kicker plate" data-reveal data-delay="0.6">Shot by Lee’s</p>
+        <h1 class="h-display hero-title" data-split data-split-delay="0.75"><span class="hl">Lowriders, bikes</span> <span class="hl">and <em>burnouts</em></span></h1>
         <div class="hero-row">
-          <p class="hero-sub" data-reveal data-delay="1.05">I’m Eddie. I shoot photos, videos and drone footage for weddings, events, food, cars and homes.</p>
+          <p class="hero-sub" data-reveal data-delay="1.05">I’m Lee. I photograph lowriders, Harleys and street cars, and the cruises, meets and shows they turn up to. Based in Melbourne.</p>
           <div class="hero-actions" data-reveal data-delay="1.2">
-            <button class="play-pill" data-lightbox-video="assets/video/showreel.mp4" data-title="Showreel · Imagine">
-              <span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-              Watch the reel
-            </button>
-            <a href="packages.html" class="btn">Services <span class="arr">→</span></a>
+            <a href="photos.html" class="btn btn-solid">See the photos <span class="arr">→</span></a>
+            <a href="contact.html" class="btn">Book a shoot <span class="arr">→</span></a>
           </div>
         </div>
       </div>
-      <span class="hero-meta">Showreel · MMXXVI</span>
       <span class="scroll-cue" aria-hidden="true"></span>
     </section>
 
@@ -81,8 +96,8 @@
     <section class="section-lg">
       <div class="container statement">
         <p class="label">01 · Who’s behind it</p>
-        <h2 class="h-xl" data-split>A wedding. A party. A plate. A car. A home. Whatever it is, I’ll give it my&nbsp;<em>best</em>.</h2>
-        <p class="lead mt-1" data-reveal>Imagine started as short films on Instagram, and it’s still just me, Eddie. I shoot the photos, I cut the videos, I fly the drone, I answer the messages.</p>
+        <h2 class="h-xl" data-split>I shoot lowriders, Harleys and street cars around&nbsp;<em>Melbourne</em>.</h2>
+        <p class="lead mt-1" data-reveal>It’s just me, Lee. You’ll find me at cruises, meets and shows, and I do one on one shoots for owners who want their car or bike photographed properly. Photos mostly, short videos as well.</p>
         <p class="mt-1" data-reveal><a class="link-line" href="about.html">More about me <span class="arr">→</span></a></p>
       </div>
     </section>
@@ -92,150 +107,62 @@
       <div class="container">
         <div class="head-row">
           <div>
-            <p class="label">02 · Selected Work</p>
-            <h2 class="h-xl" data-split>Recent stories</h2>
+            <p class="label">02 · Selected work</p>
+            <h2 class="h-xl" data-split>Recent shoots</h2>
           </div>
           <a href="photos.html" class="link-line" data-reveal>All photos <span class="arr">→</span></a>
         </div>
 
         <div class="feature-list">
           <article class="feature" data-reveal>
-            <a href="videos.html" class="feature-media has-video autoplay" data-parallax>
-              <img src="assets/img/wed-05.jpg" alt="Confetti falling over the newlyweds" loading="lazy">
-              <video muted loop playsinline preload="metadata" src="assets/video/film-wed-01.mp4"></video>
-              <span class="feature-tag">Wedding film</span>
+            <a href="photos.html#lowriders" class="feature-media" style="--ar: 2000 / 1086">
+              <img src="assets/img/full/lee-27.jpg" alt="Lowrider Cadillac with its front end in the air beside a custom Harley at sunset" loading="lazy" width="2000" height="1086">
+              <span class="feature-tag">Lowriders</span>
             </a>
             <div class="feature-info">
               <span class="idx">/ 01</span>
-              <h3>Charlotte &amp; Lachlan · The Wedding Film</h3>
-              <p>A full wedding day, cut down to four minutes.</p>
-              <a class="link-line" href="videos.html">Watch the video <span class="arr">→</span></a>
+              <h3>Front end up at sunset</h3>
+              <p>Lowriders hopping, three-wheeling and parked up.</p>
+              <a class="link-line" href="photos.html#lowriders">More lowriders <span class="arr">→</span></a>
             </div>
           </article>
 
           <article class="feature" data-reveal>
-            <a href="videos.html" class="feature-media has-video autoplay" data-parallax>
-              <img src="assets/img/car-09.jpg" alt="Aerial of a coastal highway where the surf meets the road" loading="lazy">
-              <video muted loop playsinline preload="metadata" src="assets/video/film-car-01.mp4"></video>
-              <span class="feature-tag">Automotive</span>
+            <a href="photos.html#burnouts" class="feature-media" style="--ar: 2000 / 1309">
+              <img src="assets/img/full/lee-24.jpg" alt="Rider doing a burnout on a red Harley in a cloud of blue smoke" loading="lazy" width="2000" height="1309">
+              <span class="feature-tag">Burnouts</span>
             </a>
             <div class="feature-info">
               <span class="idx">/ 02</span>
-              <h3>The Coast Road</h3>
-              <p>A drive along the coast, shot from the ground and the air.</p>
-              <a class="link-line" href="videos.html">Watch the video <span class="arr">→</span></a>
+              <h3>Blue smoke</h3>
+              <p>Bike and car burnouts, shot up close.</p>
+              <a class="link-line" href="photos.html#burnouts">More burnouts <span class="arr">→</span></a>
             </div>
           </article>
 
           <article class="feature" data-reveal>
-            <a href="videos.html" class="feature-media has-video autoplay" data-parallax>
-              <img src="assets/img/ev-04.jpg" alt="Confetti falling over a packed venue at night" loading="lazy">
-              <video muted loop playsinline preload="metadata" src="assets/video/film-event-01.mp4"></video>
-              <span class="feature-tag">Event aftermovie</span>
+            <a href="photos.html#night" class="feature-media" style="--ar: 2000 / 1124">
+              <img src="assets/img/full/lee-20.jpg" alt="Black lowrider parked by the water at night with a crew in Halloween masks" loading="lazy" width="2000" height="1124">
+              <span class="feature-tag">Night shoots</span>
             </a>
             <div class="feature-info">
               <span class="idx">/ 03</span>
-              <h3>The Big Night</h3>
-              <p>An aftermovie from a sold-out night.</p>
-              <a class="link-line" href="videos.html">Watch the video <span class="arr">→</span></a>
+              <h3>Halloween at Docklands</h3>
+              <p>A night shoot with the crew in masks.</p>
+              <a class="link-line" href="photos.html#night">More night shoots <span class="arr">→</span></a>
             </div>
           </article>
 
           <article class="feature" data-reveal>
-            <a href="videos.html" class="feature-media has-video autoplay" data-parallax>
-              <img src="assets/img/wed-08.jpg" alt="Couple hand in hand in warm golden light" loading="lazy">
-              <video muted loop playsinline preload="metadata" src="assets/video/film-couple.mp4"></video>
-              <span class="feature-tag">Engagement</span>
+            <a href="photos.html#cruises" class="feature-media" style="--ar: 2000 / 1266">
+              <img src="assets/img/full/lee-17.jpg" alt="Red convertible lowrider leading a line of cars through a country town" loading="lazy" width="2000" height="1266">
+              <span class="feature-tag">Cruises</span>
             </a>
             <div class="feature-info">
               <span class="idx">/ 04</span>
-              <h3>Golden Hour · Sophie &amp; Jack</h3>
-              <p>An engagement shoot just before sunset.</p>
-              <a class="link-line" href="videos.html">Watch the video <span class="arr">→</span></a>
-            </div>
-          </article>
-
-          <article class="feature" data-reveal>
-            <a href="videos.html" class="feature-media has-video autoplay" data-parallax>
-              <img src="assets/img/fd-01.jpg" alt="Fine-dining plate being served at a set table" loading="lazy">
-              <video muted loop playsinline preload="metadata" src="assets/video/film-food-01.mp4"></video>
-              <span class="feature-tag">Food &amp; restaurant</span>
-            </a>
-            <div class="feature-info">
-              <span class="idx">/ 05</span>
-              <h3>Service · A Kitchen Film</h3>
-              <p>An evening in a restaurant kitchen.</p>
-              <a class="link-line" href="videos.html">Watch the video <span class="arr">→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section-lg">
-      <div class="container">
-        <p class="label">03 · Services</p>
-        <h2 class="h-xl mb-2" data-split>What I shoot</h2>
-        <div class="grid-services">
-          <article class="service-card" data-reveal>
-            <img src="assets/img/wed-02.jpg" alt="Couple celebrating at an outdoor wedding reception" loading="lazy">
-            <div class="service-body">
-              <span class="num">/ 01</span>
-              <h3>Weddings</h3>
-              <p>Full days, elopements and engagement shoots.</p>
-              <div class="service-links">
-                <a href="packages.html#weddings">Services</a>
-                <a href="photos.html">Photos</a>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" data-reveal data-delay="0.1">
-            <img src="assets/img/ev-02.jpg" alt="Concert crowd in warm stage light" loading="lazy">
-            <div class="service-body">
-              <span class="num">/ 02</span>
-              <h3>Events</h3>
-              <p>Concerts, launches, parties and conferences.</p>
-              <div class="service-links">
-                <a href="packages.html#events">Services</a>
-                <a href="photos.html">Photos</a>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" data-reveal data-delay="0.15">
-            <img src="assets/img/fd-02.jpg" alt="Dishes spread across a dark table, shot from above" loading="lazy">
-            <div class="service-body">
-              <span class="num">/ 03</span>
-              <h3>Food</h3>
-              <p>Menus, kitchens and dining rooms.</p>
-              <div class="service-links">
-                <a href="packages.html#food">Services</a>
-                <a href="photos.html">Photos</a>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" data-reveal data-delay="0.2">
-            <img src="assets/img/car-03.jpg" alt="Blue sports car in dramatic light" loading="lazy">
-            <div class="service-body">
-              <span class="num">/ 04</span>
-              <h3>Automotive</h3>
-              <p>Static shoots, rolling shots and drone work.</p>
-              <div class="service-links">
-                <a href="packages.html#automotive">Services</a>
-                <a href="photos.html">Photos</a>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" data-reveal data-delay="0.3">
-            <img src="assets/img/re-02.jpg" alt="Architectural house at dusk" loading="lazy">
-            <div class="service-body">
-              <span class="num">/ 05</span>
-              <h3>Real estate</h3>
-              <p>Interiors, exteriors and aerial tours.</p>
-              <div class="service-links">
-                <a href="packages.html#realestate">Services</a>
-                <a href="photos.html">Photos</a>
-              </div>
+              <h3>Cruise through Bright</h3>
+              <p>Out on the road with the cruise.</p>
+              <a class="link-line" href="photos.html#cruises">More from the cruises <span class="arr">→</span></a>
             </div>
           </article>
         </div>
@@ -245,45 +172,127 @@
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span><b>Weddings</b></span><i>✦</i><span>Events</span><i>✦</i><span><b>Food</b></span><i>✦</i><span>Automotive</span><i>✦</i><span><b>Real estate</b></span><i>✦</i><span>Drone work</span><i>✦</i>
-        <span><b>Weddings</b></span><i>✦</i><span>Events</span><i>✦</i><span><b>Food</b></span><i>✦</i><span>Automotive</span><i>✦</i><span><b>Real estate</b></span><i>✦</i><span>Drone work</span><i>✦</i>
+        <span><b>Lowriders</b></span><i>◆</i><span>Harleys</span><i>◆</i><span><b>Street cars</b></span><i>◆</i><span>Burnouts</span><i>◆</i><span><b>Cruises</b></span><i>◆</i><span>Night shoots</span><i>◆</i>
+        <span><b>Lowriders</b></span><i>◆</i><span>Harleys</span><i>◆</i><span><b>Street cars</b></span><i>◆</i><span>Burnouts</span><i>◆</i><span><b>Cruises</b></span><i>◆</i><span>Night shoots</span><i>◆</i>
       </div>
     </div>
 
-    <!-- SHOWREEL -->
+    <!-- VIDEOS: vertical reels. A short muted loop plays in place, a click opens the full video with sound. -->
     <section class="section-lg">
       <div class="container">
-        <div class="reel-band" data-lightbox-video="assets/video/showreel.mp4" data-title="Showreel · Imagine" role="button" tabindex="0" aria-label="Play showreel">
-          <img src="assets/img/bts-01.jpg" alt="Film light on a production set" loading="lazy">
-          <div class="reel-center">
-            <span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="reel-note">Showreel · 90 seconds</span>
+        <div class="head-row">
+          <div>
+            <p class="label">03 · Videos</p>
+            <h2 class="h-xl" data-split>Short videos</h2>
+          </div>
+          <a href="videos.html" class="link-line" data-reveal>All videos <span class="arr">→</span></a>
+        </div>
+
+        <div class="reel-row" data-gallery>
+          <div class="reel" data-reveal data-lightbox data-video="assets/video/halloween-night-ride.mp4" data-full="assets/img/poster-halloween-night-ride.jpg" data-preview="assets/video/preview/halloween-night-ride.mp4" data-title="Halloween night ride">
+            <img src="assets/img/poster-halloween-night-ride.jpg" alt="Lowrider and bikes riding under a green-lit overpass at night" loading="lazy" width="720" height="1280">
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="reel-cap"><b>Halloween night ride</b><span>Lowriders and bikes</span></span>
+          </div>
+          <div class="reel" data-reveal data-delay="0.06" data-lightbox data-video="assets/video/sunset-burnout.mp4" data-full="assets/img/poster-sunset-burnout.jpg" data-preview="assets/video/preview/sunset-burnout.mp4" data-title="Sunset burnout">
+            <img src="assets/img/poster-sunset-burnout.jpg" alt="Harley doing a burnout on the road at sunset" loading="lazy" width="720" height="1280">
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="reel-cap"><b>Sunset burnout</b><span>Harley</span></span>
+          </div>
+          <div class="reel" data-reveal data-delay="0.12" data-lightbox data-video="assets/video/vrod-burnout.mp4" data-full="assets/img/poster-vrod-burnout.jpg" data-preview="assets/video/preview/vrod-burnout.mp4" data-title="Testing the new paint">
+            <img src="assets/img/poster-vrod-burnout.jpg" alt="Rider doing a burnout on a red V-Rod in a suburban street" loading="lazy" width="720" height="1280">
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="reel-cap"><b>Testing the new paint</b><span>V-Rod burnout</span></span>
+          </div>
+          <div class="reel" data-reveal data-delay="0.18" data-lightbox data-video="assets/video/harley-walkaround.mp4" data-full="assets/img/poster-harley-walkaround.jpg" data-preview="assets/video/preview/harley-walkaround.mp4" data-title="Harley walkaround">
+            <img src="assets/img/poster-harley-walkaround.jpg" alt="Black and chrome Harley parked in front of a bluestone building" loading="lazy" width="720" height="1280">
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="reel-cap"><b>Harley walkaround</b><span>The Bluestone Manor</span></span>
+          </div>
+          <div class="reel" data-reveal data-delay="0.24" data-lightbox data-video="assets/video/blue-smoke.mp4" data-full="assets/img/poster-blue-smoke.jpg" data-preview="assets/video/preview/blue-smoke.mp4" data-title="Blue smoke">
+            <img src="assets/img/poster-blue-smoke.jpg" alt="Bike burnout throwing a cloud of blue smoke" loading="lazy" width="720" height="1280">
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="reel-cap"><b>Blue smoke</b><span>V-Rod burnout</span></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONIALS -->
+    <!-- SERVICES -->
     <section class="section">
       <div class="container">
-        <p class="label">04 · Kind words</p>
-        <div class="grid-2 mt-1">
-          <div class="quote-card" data-reveal>
-            <blockquote>“The photos are beautiful and the film made half the family cry. Eddie was easy to have around all day.”</blockquote>
-            <cite><b>Charlotte &amp; Lachlan</b> · Wedding, 2026</cite>
-          </div>
-          <div class="quote-card" data-reveal data-delay="0.12">
-            <blockquote>“Quick, easy to deal with, and the photos make the food look great. We use them everywhere now.”</blockquote>
-            <cite><b>Restaurant owner</b> · Food shoot, 2026</cite>
-          </div>
+        <p class="label">04 · Services</p>
+        <h2 class="h-xl mb-2" data-split>What I shoot</h2>
+        <div class="grid-services">
+          <article class="service-card" data-reveal>
+            <img src="assets/img/full/lee-04.jpg" alt="Green convertible lowrider on three wheels on a beach road" loading="lazy">
+            <div class="service-body">
+              <span class="num">/ 01</span>
+              <h3>Lowriders</h3>
+              <p>Parked up, rolling or on three wheels.</p>
+              <div class="service-links">
+                <a href="packages.html#cars">Services</a>
+                <a href="photos.html#lowriders">Photos</a>
+              </div>
+            </div>
+          </article>
+          <article class="service-card" data-reveal data-delay="0.1">
+            <img src="assets/img/full/lee-03.jpg" alt="Rider on a black Harley passing a row of palm trees" loading="lazy">
+            <div class="service-body">
+              <span class="num">/ 02</span>
+              <h3>Bikes</h3>
+              <p>Harleys and customs, parked or on the move.</p>
+              <div class="service-links">
+                <a href="packages.html#bikes">Services</a>
+                <a href="photos.html#bikes">Photos</a>
+              </div>
+            </div>
+          </article>
+          <article class="service-card" data-reveal data-delay="0.15">
+            <img src="assets/img/card-cruise.jpg" alt="Two men in a convertible lowrider on a cruise, one throwing a peace sign" loading="lazy">
+            <div class="service-body">
+              <span class="num">/ 03</span>
+              <h3>Cruises and meets</h3>
+              <p>Out with the group for the day.</p>
+              <div class="service-links">
+                <a href="packages.html#events">Services</a>
+                <a href="photos.html#cruises">Photos</a>
+              </div>
+            </div>
+          </article>
+          <article class="service-card" data-reveal data-delay="0.2">
+            <img src="assets/img/card-streetcar.jpg" alt="Yellow Holden Commodore on a rooftop car park" loading="lazy">
+            <div class="service-body">
+              <span class="num">/ 04</span>
+              <h3>Street cars</h3>
+              <p>Static shoots and rolling shots.</p>
+              <div class="service-links">
+                <a href="packages.html#cars">Services</a>
+                <a href="photos.html#streetcars">Photos</a>
+              </div>
+            </div>
+          </article>
+          <article class="service-card" data-reveal data-delay="0.3">
+            <img src="assets/img/full/lee-02.jpg" alt="Black Harley doing a burnout while two people film on their phones" loading="lazy">
+            <div class="service-body">
+              <span class="num">/ 05</span>
+              <h3>Shows and burnouts</h3>
+              <p>Show days, burnouts and the crowd around them.</p>
+              <div class="service-links">
+                <a href="packages.html#events">Services</a>
+                <a href="photos.html#burnouts">Photos</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- CTA -->
     <section class="cta-band container">
-      <h2 class="h-display" data-split>Want to <em>work together?</em></h2>
-      <a href="contact.html" class="btn btn-solid" data-reveal>Start a project <span class="arr">→</span></a>
+      <div class="pinstripe" aria-hidden="true"><i></i></div>
+      <h2 class="h-display" data-split>Got a car or bike to <em>shoot?</em></h2>
+      <a href="contact.html" class="btn btn-solid" data-reveal>Book a shoot <span class="arr">→</span></a>
     </section>
   </main>
 
@@ -292,8 +301,8 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-brand">
-          <a href="index.html" class="logo"><b>Imagine</b><span>Films &amp; Photo</span></a>
-          <p>Films &amp; photography by one person who cares. Weddings, events, food, cars and homes.</p>
+          <a href="index.html" class="logo"><b>Lee’s</b><span>Photography</span></a>
+          <p>Lowriders, bikes and street cars, shot by one person. Melbourne and around Victoria.</p>
         </div>
         <div class="footer-col">
           <h5>Menu</h5>
@@ -305,17 +314,16 @@
         </div>
         <div class="footer-col">
           <h5>Contact</h5>
-          <a href="mailto:hello@imaginefilms.com">hello@imaginefilms.com</a>
-          <a href="https://instagram.com/imagineshortfilms" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://instagram.com/leesphotography1" target="_blank" rel="noopener">Instagram</a>
           <a href="contact.html">Enquiry form</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Imagine · Films &amp; Photography</span>
+        <span>© <span data-year>2026</span> Lee’s Photography</span>
         <span class="f-time">Local time <b data-time>--:--</b></span>
         <button class="up" data-scroll-top>Back to top ↑</button>
       </div>
-      <div class="footer-mark" aria-hidden="true">Imagine</div>
+      <div class="footer-mark" aria-hidden="true">Lee’s</div>
     </div>
   </footer>
 

@@ -1,60 +1,83 @@
-# Imagine · Films & Photography
+# Lee's Photography
 
-A dark, cinematic portfolio website for a **one-person** photo & video business covering **weddings, events, food, automotive and real estate**. The voice is deliberately honest and first-person, it's one photographer (Eddie), not an agency, and the copy never pretends otherwise. Static HTML/CSS/JS, no build step, no framework, deployable anywhere.
+Portfolio site for Lee, a one-person photographer who shoots lowriders, Harleys, street cars and the cruises, meets, shows and burnouts around them. Static HTML/CSS/JS, no build step, deployable anywhere.
+
+Live at **www.leesphotography.com.au**. The site is hosted on Vercel, which rebuilds it from the `main` branch on every push. The earlier site this one was converted from (a different person and brand) is kept on the `eddie` branch.
 
 ## Pages
 
 | Page | File | What's on it |
 |---|---|---|
-| Home | `index.html` | Full-bleed video hero, personal intro, 5 featured projects, five service cards, showreel, testimonials |
-| Photos | `photos.html` | Filterable gallery (Weddings / Events / Food / Automotive / Real estate / BTS), 38 items, lightbox, hover-play video cards |
-| Videos | `videos.html` | 10 click-to-play video blocks incl. the showreel |
-| Services | `packages.html` | Plain lists of what Eddie does per category. No tiers, no prices, no numeric promises; every block leads to "Get a quote" |
-| About | `about.html` | Eddie's story, principles, BTS gallery |
-| Contact | `contact.html` | Enquiry form + contact details |
+| Home | `index.html` | Photo slideshow hero, short intro, four featured shoots, five vertical videos, what Lee shoots |
+| Photos | `photos.html` | 27 photos in a masonry gallery (nothing cropped), filters for Lowriders / Bikes / Burnouts / Cruises / Night / Street cars, lightbox |
+| Videos | `videos.html` | Five vertical videos. Each tile plays a short muted loop, a click opens the full video with sound |
+| Services | `packages.html` | Plain lists of what Lee shoots, each ending in "Get a quote". How it works, a short FAQ |
+| About | `about.html` | A few lines about Lee, a photo, three shots |
+| Contact | `contact.html` | Instagram first, plus an enquiry form |
 
-There are intentionally **no prices**, **no package tiers**, **no numeric promises** (photo counts, delivery windows) and **no em dashes** on the site. Reviews are kept plain. Keep it that way unless Eddie decides otherwise.
+## Copy rules
 
-## View it locally
+These were set by the person who commissioned the site. Keep to them.
 
-Double-click `index.html`, or serve it (nicer):
+- It is one person. First person "I", never "we", "our team" or "studio".
+- Plain and humble. Captions and service lines are facts, not slogans.
+- No prices, no package tiers, no promised numbers (photo counts, hours, turnaround).
+- No em dashes.
+- No reviews until Lee has real ones to quote. Invented testimonials are not allowed on a business site.
 
-```
-cd EddieWebsite
-python -m http.server 8000     # then open http://localhost:8000
-```
+## Check these with Lee before going live
 
-## ⚠️ Before launch, replace the placeholders
+Everything below was worked out from the photos and videos themselves, not confirmed by Lee.
 
-All photos/videos are **free-license stock** (Unsplash / Pexels, free for commercial use, no attribution required) standing in for Eddie's real work. Everything lives in two folders; **keep the filenames** and nothing else needs to change:
+1. **Instagram handle.** `@leesphotography1` comes from a credit in one of the video file names. It appears in every page footer, the mobile menu and the contact page.
+2. **Location.** "Melbourne" and "around Victoria" come from landmarks and signs in the photos.
+3. **About text.** Written from what the photos show. Lee should replace it with his own words.
+4. **About photo.** `assets/img/lee-12.jpg` carries a JBP Media watermark and is credited on the page. It was assumed Lee is the one in the Lee's Photography hoodie. Swap it if that is wrong, or if JBP Media would rather it wasn't used.
+5. **Place names in captions.** Bright, Docklands, Queenscliff, Tatura, Beacon Cove and The Bluestone Manor were read off signs and landmarks in the shots.
+6. **Video credit.** "With @badgalmoto" on the Halloween night ride comes from that video's file name.
+7. **Email and phone.** None are on the site because none were supplied.
+8. **Music in the videos.** The videos keep the audio they were posted with. If that includes commercial music, Lee should decide whether he is happy to host it on his own site.
 
-- `assets/img/`, `wed-01..08` weddings · `ev-01..06` events · `fd-01..06` food · `car-01..09` automotive · `re-01..06` real estate · `bts-01..04` behind-the-scenes · `hero-poster` hero fallback · `about-portrait` **replace with a real photo of Eddie** · `about-side`
-- `assets/video/`, `hero-loop.mp4` (short, muted background loop ~10s, keep it under ~5MB) · `showreel.mp4` · `film-wed-01/02`, `film-couple`, `film-event-01`, `film-food-01`, `film-car-01/02`, `film-re-01`, `film-bts-01`
+## Contact form
 
-Also replace, searching across the `.html` files:
+The form in `contact.html` picks its behaviour from its own attributes:
 
-1. **Email**, `hello@imaginefilms.com` (footer of every page + contact page + the form's `data-mailto`).
-2. **Contact form**, create a free form at [formspree.io](https://formspree.io), then replace `YOUR_FORM_ID` in `contact.html`. Until then the form falls back to opening the visitor's email app.
-3. **City**, add Eddie's city on the contact page if wanted (his phone +61 412 874 840 is already on it).
-4. **Names**, film titles, couple names and testimonial quotes are invented placeholders. Swap in real projects and real quotes.
-5. **Package deliverables**, photo counts and delivery windows are sensible solo-shooter estimates; have Eddie confirm they match how he actually works.
-6. **About page**, fill in Eddie's real surname/story if he wants it public.
-   Note: a few stock photos show recognizable branded cars, fine for automotive portfolios, but swap in his real shoots before launch anyway.
+1. `action` has a real Formspree id: it posts normally. Create a form at [formspree.io](https://formspree.io) and replace `YOUR_FORM_ID`.
+2. No Formspree id, but `data-mailto="lee@example.com"` is set: it opens the visitor's email app.
+3. Neither (the current state): the button reads "Copy enquiry". It copies the message so the visitor can paste it into an Instagram message, and shows a link to Instagram.
 
-## Brand
+## Media
 
-Built as **Imagine, Films & Photography** (the header wordmark shortens it to "Imagine · Films & Photo"), an evolution of the Instagram handle `@imagineshortfilms`, kept everywhere as the social link, so followers still find him. The wordmark is plain text in the `.logo` element, a one-line change in each page's header/footer.
+Originals go in `incoming/` (git-ignored, never published). The site uses resized copies:
+
+- `assets/img/lee-NN.jpg` are gallery size (long edge 1100 px).
+- `assets/img/full/lee-NN.jpg` are lightbox size (long edge 2000 px).
+- `assets/img/hero-1..3.jpg` are the wide hero slides. Phones use portrait shots from `full/` instead. Hero photos were chosen so the "Shot by Lee's" mark sits bottom right, clear of the headline.
+- `assets/img/card-*.jpg` are crops for two of the "What I shoot" cards. `assets/img/poster-*.jpg` are video stills.
+- `assets/video/*.mp4` are the full videos (720 px wide). `assets/video/preview/*.mp4` are short muted loops used for the autoplaying tiles.
+
+To add a photo, copy a `work-item` block in `photos.html`, point it at the new files, set `data-cat` (one or more of `lowriders bikes burnouts cruises night streetcars`, separated by spaces) and update the counts on the filter chips.
+
+To add a video, copy a `reel` block, and supply the full video, a short preview loop and a poster still.
+
+## Design notes
+
+Dark base with a street layer on top: Anton for the big poster caps, Barlow Condensed for smaller headings and buttons, UnifrakturCook (Old English) for the wordmark and gold accent words, Manrope for body text. Gold accent `#d4a73f`. Hard-edged buttons and tags, a number-plate tag in the hero, a pinstripe rule above the closing banner. The street layer is one block at the bottom of `css/style.css`.
 
 ## Tech notes
 
-- Animations: GSAP + ScrollTrigger (reveals, parallax), Lenis (smooth scroll, time-based easing; set `SMOOTH_SCROLL = false` in `js/main.js` to disable), SplitType (headline reveals), all vendored locally in `js/vendor/`, so the site works offline. Google Fonts (Fraunces + Manrope) is the only external dependency.
-- Respects `prefers-reduced-motion` and degrades cleanly with JavaScript off.
-- If the hero video fails to load, the hero falls back to a slow Ken-Burns still automatically.
+- GSAP + ScrollTrigger (reveals), Lenis (smooth scroll, set `SMOOTH_SCROLL = false` in `js/main.js` to turn it off) and SplitType (headline reveals) are vendored in `js/vendor/`. Google Fonts is the only external dependency.
+- The hero is a photo slideshow with a slow drift, not a video, so it cannot shake.
+- Respects `prefers-reduced-motion` (no slideshow, no autoplaying loops, everything visible) and works with JavaScript off.
 
-## Deploy (free options)
+## View it locally
 
-- **Netlify**: drag the folder onto app.netlify.com/drop, done.
-- **GitHub Pages**: repo Settings → Pages → deploy from `main` / root.
-- **Vercel**: `vercel` in this folder.
+Open `index.html`, or serve the folder with any static server.
 
-The `example/` folder (the reference site used for inspiration) is git-ignored on purpose, it's someone else's copyrighted website and must not be published.
+## Deploy
+
+Push to `main`. Vercel picks it up and publishes it to www.leesphotography.com.au within a minute or so. There is no build step.
+
+The link-preview tags in each page's `<head>` (`og:url`, `og:image`, `canonical`) use the full `https://www.leesphotography.com.au` address. Update them if the domain changes.
+
+The `example/` folder (a reference site used for inspiration early on) is git-ignored on purpose. It is someone else's copyrighted website and must not be published.

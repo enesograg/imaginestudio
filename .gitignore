@@ -4,3 +4,6 @@ example/
 # OS noise
 Thumbs.db
 .DS_Store
+
+# Raw originals dropped in for sorting. Never published.
+incoming/

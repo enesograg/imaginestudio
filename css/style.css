@@ -244,8 +244,8 @@ html.no-motion .preloader { display: none; }
    - A picture that matches the screen's shape fills it edge to edge, under a shade so the headline reads.
    - A portrait picture (or the vertical clip) on a wide screen is shown whole on the right half, above the shade,
      with its blurred copy filling the rest. Nothing gets cropped to a strip.
-   - On tall phone screens portraits and the clip fill the screen; landscape photos are shown whole across the top
-     (or, on short phones, fill the screen centred on --pos-m). */
+   - On tall phone screens every slide fills the screen: portraits and the clip as they are, landscape photos
+     through a vertical cut made for phones (assets/img/tall/). */
 .hero-slide { position: absolute; inset: 0; opacity: 0; overflow: hidden; transition: opacity 1.6s ease; }
 .hero-slide.is-active { opacity: 1; }
 .hs-bg, .hs-fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -283,18 +283,16 @@ html.no-motion .hero-slide .hs-fg { animation: none; }
     background: linear-gradient(180deg, rgba(9,9,10,0.62), rgba(9,9,10,0));
   }
 }
-@media (max-aspect-ratio: 4/5) { .hs-fg { object-position: var(--pos-m, 50% 50%); } }
-/* Tall phones: a landscape photo is shown whole across the top, above the words, on its blurred copy.
-   The 500px is the room the headline, intro and buttons need. Shorter phones keep the fill-and-crop above. */
-@media (max-aspect-ratio: 4/5) and (min-height: 760px) {
-  .hero-slide.is-land .hs-bg { display: block; }
-  .hero-slide.is-land .hs-fg {
-    top: 84px; bottom: auto; height: calc(100svh - 84px - 500px); z-index: 2;
-    object-fit: contain; object-position: 50% 50%; transform: none;
-    filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.5));
+/* Phones: the words cover the lower half of the screen, so the shade there is deeper. It also keeps a watermark
+   that a vertical cut has sliced through from showing behind the buttons. */
+@media (max-aspect-ratio: 4/5) {
+  .hero-slide::after, .hero-slide.wm-bl::after {
+    background: linear-gradient(180deg, rgba(9,9,10,0.58) 0%, rgba(9,9,10,0.1) 28%, rgba(9,9,10,0.42) 60%, rgba(9,9,10,0.82) 80%, rgba(9,9,10,0.96) 100%);
   }
-  .hero-slide.is-land.is-drifting img.hs-fg { animation-name: hero-drift-whole; }
 }
+/* a picture fades in when it arrives, in case it lands after the preloader has lifted */
+.hs-fg { transition: opacity 0.7s ease; }
+.hs-fg.is-loading { opacity: 0; }
 .hero-content { position: relative; z-index: 5; width: 100%; padding: 0 var(--pad) clamp(48px, 7vh, 90px); max-width: 1500px; margin: 0 auto; }
 .hero-kicker { display: flex; align-items: center; gap: 14px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent-bright); margin-bottom: 26px; }
 .hero-kicker::before { content: ""; width: 42px; height: 1px; background: var(--accent); }

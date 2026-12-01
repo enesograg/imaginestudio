@@ -169,10 +169,13 @@
     });
   }
 
-  /* ---------- hero show: the opening clip, then every photo in turn ----------
+  /* ---------- hero show: a short clip and every photo in turn ----------
      The clip slide is in the HTML. Photo slides are empty <div data-img="..."> placeholders:
      their pictures are built just before they are needed and removed again once they have
      faded out, so the page never holds more than three hero pictures at a time.
+     - Tall (phone) screens run in page order: the clip first, then the photos. Landscape photos
+       use their vertical cut (data-img-tall), so every slide fills the screen.
+     - Wide screens open on the photo marked data-open-wide, then the clip, then the rest.
      The show waits for the preloader, pauses when the hero is off screen or the tab is hidden,
      and holds the current slide until the next picture has actually loaded. */
   var hero = document.querySelector(".hero");
@@ -183,18 +186,28 @@
     var PHOTO_MS = 5200;
     var FADE_MS = 1700;
 
+    var isVideoSlide = function (slide) { return slide.classList.contains("is-video"); };
     var buildSlide = function (slide) {
+      if (isVideoSlide(slide)) {
+        if (heroVideo && heroVideo.preload !== "auto") heroVideo.preload = "auto"; /* start fetching the clip */
+        return;
+      }
       var src = slide.getAttribute("data-img");
       if (!src || slide.querySelector(".hs-fg")) return;
-      /* a picture whose shape does not match the screen is shown whole, so it needs its blurred copy behind it */
-      if (slide.classList.contains("is-port") === wideScreen.matches) {
-        var bg = new Image();
-        bg.className = "hs-bg"; bg.alt = "";
-        bg.src = slide.getAttribute("data-thumb") || src;
-        slide.appendChild(bg);
+      if (wideScreen.matches) {
+        /* a portrait on a wide screen is shown whole, so it needs its blurred copy behind it */
+        if (slide.classList.contains("is-port")) {
+          var bg = new Image();
+          bg.className = "hs-bg"; bg.alt = "";
+          bg.src = slide.getAttribute("data-thumb") || src;
+          slide.appendChild(bg);
+        }
+      } else {
+        src = slide.getAttribute("data-img-tall") || src; /* phones get the vertical cut */
       }
       var fg = new Image();
-      fg.className = "hs-fg"; fg.alt = "";
+      fg.className = "hs-fg is-loading"; fg.alt = "";
+      fg.onload = function () { fg.classList.remove("is-loading"); };
       fg.src = src;
       slide.appendChild(fg);
     };
@@ -202,28 +215,38 @@
       if (slide.getAttribute("data-img")) slide.textContent = "";
     };
     var slideReady = function (slide) {
-      if (!slide.getAttribute("data-img")) return true;
+      if (isVideoSlide(slide)) return true;
       var fg = slide.querySelector("img.hs-fg");
       return !!(fg && fg.complete && fg.naturalWidth > 0);
     };
+    var setActive = function (slide) {
+      slides.forEach(function (s) { s.classList.toggle("is-active", s === slide); });
+    };
+
+    /* the running order for this screen */
+    var order = slides.slice();
+    var opener = hero.querySelector(".hero-slide[data-open-wide]");
+    if (wideScreen.matches && opener) {
+      order = [opener].concat(slides.filter(function (s) { return s !== opener; }));
+    }
 
     if (doc.classList.contains("no-motion")) {
       /* reduced motion: one still photo, no clip, no show */
-      var still = hero.querySelector(".hero-slide[data-img]");
-      if (heroVideo) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
-      if (still) {
-        buildSlide(still);
-        slides.forEach(function (s) { s.classList.toggle("is-active", s === still); });
-      }
+      var still = order.filter(function (s) { return !isVideoSlide(s); })[0];
+      if (heroVideo) heroVideo.pause();
+      if (still) { buildSlide(still); setActive(still); }
     } else {
-      var currentSlide = Math.max(0, slides.indexOf(hero.querySelector(".hero-slide.is-active")));
+      var currentSlide = 0;
       var heroTimer = null;
       var heroVisible = true;
       var heroStarted = false;
 
+      buildSlide(order[0]);
+      setActive(order[0]);
+
       var showSlide = function (index) {
-        var next = slides[index];
-        var prev = slides[currentSlide];
+        var next = order[index];
+        var prev = order[currentSlide];
         if (next === prev) return;
         next.classList.remove("is-drifting");
         void next.offsetWidth; /* restart the drift from the top */
@@ -232,7 +255,7 @@
         setTimeout(function () {
           if (prev.classList.contains("is-active")) return; /* it came round again already */
           prev.classList.remove("is-drifting");
-          if (prev.classList.contains("is-video") && heroVideo) heroVideo.pause();
+          if (isVideoSlide(prev) && heroVideo) heroVideo.pause();
           clearSlide(prev);
         }, FADE_MS);
         currentSlide = index;
@@ -241,16 +264,16 @@
       var advance = function () {
         clearTimeout(heroTimer);
         if (document.hidden || !heroVisible) { heroTimer = setTimeout(advance, 1000); return; }
-        var index = (currentSlide + 1) % slides.length;
-        buildSlide(slides[index]);
-        if (!slideReady(slides[index])) { heroTimer = setTimeout(advance, 350); return; }
+        var index = (currentSlide + 1) % order.length;
+        buildSlide(order[index]);
+        if (!slideReady(order[index])) { heroTimer = setTimeout(advance, 350); return; }
         showSlide(index);
       };
       var runSlide = function () {
         clearTimeout(heroTimer);
-        var slide = slides[currentSlide];
-        buildSlide(slides[(currentSlide + 1) % slides.length]); /* fetch the next picture while this one is up */
-        if (slide.classList.contains("is-video") && heroVideo) {
+        var slide = order[currentSlide];
+        buildSlide(order[(currentSlide + 1) % order.length]); /* fetch the next one while this one is up */
+        if (isVideoSlide(slide) && heroVideo) {
           try { heroVideo.currentTime = 0; } catch (e) { /* not seekable yet */ }
           var playing = heroVideo.play();
           if (playing && playing.catch) playing.catch(function () { advance(); }); /* autoplay refused: go to the photos */
@@ -261,7 +284,7 @@
       };
       if (heroVideo) {
         heroVideo.addEventListener("ended", function () {
-          if (slides[currentSlide].classList.contains("is-video")) advance();
+          if (isVideoSlide(order[currentSlide])) advance();
         });
       }
       if ("IntersectionObserver" in window) {
@@ -272,7 +295,7 @@
       var startHero = function () {
         if (heroStarted) return;
         heroStarted = true;
-        slides[currentSlide].classList.add("is-drifting");
+        order[currentSlide].classList.add("is-drifting");
         runSlide();
       };
       if (siteReady) startHero(); else document.addEventListener("site:ready", startHero);

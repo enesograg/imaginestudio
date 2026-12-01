@@ -8,7 +8,7 @@ Live at **www.leesphotography.com.au**. The site is hosted on Vercel, which rebu
 
 | Page | File | What's on it |
 |---|---|---|
-| Home | `index.html` | Hero that opens on a short clip and then shows every photo in turn, short intro, four featured shoots, five vertical videos, what Lee shoots |
+| Home | `index.html` | Hero that shows a short clip and every photo in turn, short intro, four featured shoots, five vertical videos, what Lee shoots |
 | Photos | `photos.html` | 27 photos in a masonry gallery (nothing cropped), filters for Lowriders / Bikes / Burnouts / Cruises / Night / Street cars, lightbox |
 | Videos | `videos.html` | Five vertical videos. Each tile plays a short muted loop, a click opens the full video with sound |
 | Services | `packages.html` | Plain lists of what Lee shoots, each ending in "Get a quote". How it works, a short FAQ |
@@ -52,7 +52,9 @@ Originals go in `incoming/` (git-ignored, never published). The site uses resize
 
 - `assets/img/lee-NN.jpg` are gallery size (long edge 1100 px).
 - `assets/img/full/lee-NN.jpg` are lightbox size (long edge 2000 px).
-- The hero opens on `assets/video/hero-halloween.mp4` (a silent seven second cut from the Halloween night ride, taken from the steadiest stretch of that video) and then runs through the `full/` photos. Each photo is one `hero-slide` placeholder line in `index.html`. To add one, copy a line, set `is-land` or `is-port` to match the photo's shape, and point `data-img` at the `full/` file and `data-thumb` at the gallery-size file. The photo taken by JBP Media is left out of the hero because it is not Lee's shot.
+- The hero shows `assets/video/hero-halloween.mp4` (a silent seven second cut from the Halloween night ride, taken from the steadiest stretch of that video) and every photo. Phones open on the clip, then the photos. Wide screens open on the photo marked `data-open-wide` in `index.html`, then the clip, then the rest.
+- `assets/img/tall/lee-NN.jpg` are vertical (9:16) cuts of the landscape photos, used only in the hero on phones so every slide fills the screen. Each cut is centred on the car or bike. Portrait photos need no cut.
+- Each hero photo is one `hero-slide` placeholder line in `index.html`. To add one, copy a line, set `is-land` or `is-port` to match the photo's shape, point `data-img` at the `full/` file and `data-thumb` at the gallery-size file, and for a landscape photo add `data-img-tall` with its vertical cut. The photo taken by JBP Media is left out of the hero because it is not Lee's shot.
 - `assets/img/card-*.jpg` are crops for two of the "What I shoot" cards. `assets/img/poster-*.jpg` are video stills.
 - `assets/video/*.mp4` are the full videos (720 px wide). `assets/video/preview/*.mp4` are short muted loops used for the autoplaying tiles.
 
@@ -67,7 +69,7 @@ Dark base with a street layer on top. Type is the Barlow family (Barlow Condense
 ## Tech notes
 
 - GSAP + ScrollTrigger (reveals), Lenis (smooth scroll, set `SMOOTH_SCROLL = false` in `js/main.js` to turn it off) and SplitType (headline reveals) are vendored in `js/vendor/`. Google Fonts is the only external dependency.
-- The hero show holds at most three pictures in memory, waits for the next one to load before fading, and pauses when the hero is scrolled out of view. A portrait photo on a wide screen, or a landscape photo on a tall phone, is shown whole on a blurred copy of itself instead of being cropped to a strip.
+- The hero show holds at most three pictures in memory, waits for the next one to load before fading, and pauses when the hero is scrolled out of view. On a wide screen a portrait photo (or the vertical clip) is shown whole on the right half over a blurred copy of itself. On a phone every slide fills the screen.
 - Respects `prefers-reduced-motion` (no slideshow, no autoplaying loops, everything visible) and works with JavaScript off.
 
 ## View it locally

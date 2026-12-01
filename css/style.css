@@ -299,7 +299,6 @@ html.no-motion .hero-slide .hs-fg { animation: none; }
 .hero-title { margin-bottom: 30px; }
 /* everything stacks bottom-left, so a photo's own "Shot by Lee's" mark stays clear bottom-right */
 .hero-row { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
-.hero-sub { max-width: 34em; color: var(--ink-dim); font-size: clamp(0.98rem, 1.3vw, 1.15rem); }
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
 .hero-meta {
   position: absolute; right: var(--pad); bottom: clamp(48px, 7vh, 90px);
@@ -958,5 +957,3 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline-color:
 .pinstripe::before, .pinstripe::after { opacity: 0.95; }
 .footer-mark { color: rgba(211, 22, 42, 0.16); }
 .ig-card.big { border-color: rgba(211, 22, 42, 0.55); background: linear-gradient(180deg, rgba(211, 22, 42, 0.12), rgba(211, 22, 42, 0)); }
-/* on wide screens the hero words stay on the left half, clear of a portrait shown on the right */
-@media (min-aspect-ratio: 4/5) { .hero-sub { max-width: min(34em, 42vw); } }

@@ -8,7 +8,7 @@ Live at **www.leesphotography.com.au**. The site is hosted on Vercel, which rebu
 
 | Page | File | What's on it |
 |---|---|---|
-| Home | `index.html` | Photo slideshow hero, short intro, four featured shoots, five vertical videos, what Lee shoots |
+| Home | `index.html` | Hero that opens on a short clip and then shows every photo in turn, short intro, four featured shoots, five vertical videos, what Lee shoots |
 | Photos | `photos.html` | 27 photos in a masonry gallery (nothing cropped), filters for Lowriders / Bikes / Burnouts / Cruises / Night / Street cars, lightbox |
 | Videos | `videos.html` | Five vertical videos. Each tile plays a short muted loop, a click opens the full video with sound |
 | Services | `packages.html` | Plain lists of what Lee shoots, each ending in "Get a quote". How it works, a short FAQ |
@@ -52,7 +52,7 @@ Originals go in `incoming/` (git-ignored, never published). The site uses resize
 
 - `assets/img/lee-NN.jpg` are gallery size (long edge 1100 px).
 - `assets/img/full/lee-NN.jpg` are lightbox size (long edge 2000 px).
-- `assets/img/hero-1..3.jpg` are the wide hero slides. Phones use portrait shots from `full/` instead. Hero photos were chosen so the "Shot by Lee's" mark sits bottom right, clear of the headline.
+- The hero opens on `assets/video/hero-halloween.mp4` (a silent seven second cut from the Halloween night ride, taken from the steadiest stretch of that video) and then runs through the `full/` photos. Each photo is one `hero-slide` placeholder line in `index.html`. To add one, copy a line, set `is-land` or `is-port` to match the photo's shape, and point `data-img` at the `full/` file and `data-thumb` at the gallery-size file. The photo taken by JBP Media is left out of the hero because it is not Lee's shot.
 - `assets/img/card-*.jpg` are crops for two of the "What I shoot" cards. `assets/img/poster-*.jpg` are video stills.
 - `assets/video/*.mp4` are the full videos (720 px wide). `assets/video/preview/*.mp4` are short muted loops used for the autoplaying tiles.
 
@@ -62,12 +62,12 @@ To add a video, copy a `reel` block, and supply the full video, a short preview 
 
 ## Design notes
 
-Dark base with a street layer on top: Anton for the big poster caps, Barlow Condensed for smaller headings and buttons, UnifrakturCook (Old English) for the wordmark and gold accent words, Manrope for body text. Gold accent `#d4a73f`. Hard-edged buttons and tags, a number-plate tag in the hero, a pinstripe rule above the closing banner. The street layer is one block at the bottom of `css/style.css`.
+Dark base with a street layer on top. Type is the Barlow family (Barlow Condensed for headlines, headings and buttons, Barlow for body text), which was drawn from number plates and road signs, plus UnifrakturCook (Old English, like Lee's own logo) for the wordmark and accent words. Colours are taken from his photos: road black `#09090a`, chrome white `#eef0f1` and one candy red, `#d3162a` for fills and rules and `#ff4b55` where red is small text. Red is a spot colour: the main button, rules, accent words. Over hero photos the accent word stays white so it reads on any picture. Hard-edged buttons and tags, a white number-plate tag in the hero, a pinstripe rule above the closing banner. The street layer is one block at the bottom of `css/style.css`.
 
 ## Tech notes
 
 - GSAP + ScrollTrigger (reveals), Lenis (smooth scroll, set `SMOOTH_SCROLL = false` in `js/main.js` to turn it off) and SplitType (headline reveals) are vendored in `js/vendor/`. Google Fonts is the only external dependency.
-- The hero is a photo slideshow with a slow drift, not a video, so it cannot shake.
+- The hero show holds at most three pictures in memory, waits for the next one to load before fading, and pauses when the hero is scrolled out of view. A portrait photo on a wide screen, or a landscape photo on a tall phone, is shown whole on a blurred copy of itself instead of being cropped to a strip.
 - Respects `prefers-reduced-motion` (no slideshow, no autoplaying loops, everything visible) and works with JavaScript off.
 
 ## View it locally

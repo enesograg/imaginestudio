@@ -12,8 +12,12 @@
 
   /* ---------- preloader ---------- */
   var preloader = document.querySelector(".preloader");
+  var siteReady = false; /* true once the preloader has lifted; the hero show waits for it */
   function hidePreloader() {
     if (preloader) preloader.classList.add("is-done");
+    if (siteReady) return;
+    siteReady = true;
+    document.dispatchEvent(new Event("site:ready"));
   }
   if (doc.classList.contains("no-motion")) {
     hidePreloader();
@@ -165,38 +169,113 @@
     });
   }
 
-  /* ---------- hero slideshow (photos cross-fade, the visible one drifts in slowly) ----------
-     The first slide is in the HTML and shows without JS. Later slides carry data-src /
-     data-srcset so they load after the page does and never compete with the first paint. */
+  /* ---------- hero show: the opening clip, then every photo in turn ----------
+     The clip slide is in the HTML. Photo slides are empty <div data-img="..."> placeholders:
+     their pictures are built just before they are needed and removed again once they have
+     faded out, so the page never holds more than three hero pictures at a time.
+     The show waits for the preloader, pauses when the hero is off screen or the tab is hidden,
+     and holds the current slide until the next picture has actually loaded. */
   var hero = document.querySelector(".hero");
   var slides = hero ? Array.prototype.slice.call(hero.querySelectorAll(".hero-slide")) : [];
   if (slides.length) {
-    slides[0].classList.add("is-active");
-    if (!doc.classList.contains("no-motion")) {
-      slides[0].classList.add("is-drifting");
-      if (slides.length > 1) {
-        var currentSlide = 0;
-        var startShow = function () {
-          slides.slice(1).forEach(function (slide) {
-            slide.querySelectorAll("[data-srcset]").forEach(function (s) { s.srcset = s.getAttribute("data-srcset"); s.removeAttribute("data-srcset"); });
-            slide.querySelectorAll("img[data-src]").forEach(function (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); });
-          });
-          setInterval(function () {
-            if (document.hidden) return;
-            var next = (currentSlide + 1) % slides.length;
-            var nextImg = slides[next].querySelector("img");
-            if (nextImg && !(nextImg.complete && nextImg.naturalWidth)) return; /* not loaded yet: hold the current photo */
-            var prev = slides[currentSlide];
-            slides[next].classList.remove("is-drifting");
-            void slides[next].offsetWidth; /* restart the drift from the top */
-            slides[next].classList.add("is-active", "is-drifting");
-            prev.classList.remove("is-active");
-            setTimeout(function () { prev.classList.remove("is-drifting"); }, 1700);
-            currentSlide = next;
-          }, 6500);
-        };
-        if (document.readyState === "complete") startShow(); else window.addEventListener("load", startShow);
+    var heroVideo = hero.querySelector(".hero-slide.is-video video");
+    var wideScreen = window.matchMedia("(min-aspect-ratio: 4/5)");
+    var PHOTO_MS = 5200;
+    var FADE_MS = 1700;
+
+    var buildSlide = function (slide) {
+      var src = slide.getAttribute("data-img");
+      if (!src || slide.querySelector(".hs-fg")) return;
+      /* a picture whose shape does not match the screen is shown whole, so it needs its blurred copy behind it */
+      if (slide.classList.contains("is-port") === wideScreen.matches) {
+        var bg = new Image();
+        bg.className = "hs-bg"; bg.alt = "";
+        bg.src = slide.getAttribute("data-thumb") || src;
+        slide.appendChild(bg);
       }
+      var fg = new Image();
+      fg.className = "hs-fg"; fg.alt = "";
+      fg.src = src;
+      slide.appendChild(fg);
+    };
+    var clearSlide = function (slide) {
+      if (slide.getAttribute("data-img")) slide.textContent = "";
+    };
+    var slideReady = function (slide) {
+      if (!slide.getAttribute("data-img")) return true;
+      var fg = slide.querySelector("img.hs-fg");
+      return !!(fg && fg.complete && fg.naturalWidth > 0);
+    };
+
+    if (doc.classList.contains("no-motion")) {
+      /* reduced motion: one still photo, no clip, no show */
+      var still = hero.querySelector(".hero-slide[data-img]");
+      if (heroVideo) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
+      if (still) {
+        buildSlide(still);
+        slides.forEach(function (s) { s.classList.toggle("is-active", s === still); });
+      }
+    } else {
+      var currentSlide = Math.max(0, slides.indexOf(hero.querySelector(".hero-slide.is-active")));
+      var heroTimer = null;
+      var heroVisible = true;
+      var heroStarted = false;
+
+      var showSlide = function (index) {
+        var next = slides[index];
+        var prev = slides[currentSlide];
+        if (next === prev) return;
+        next.classList.remove("is-drifting");
+        void next.offsetWidth; /* restart the drift from the top */
+        next.classList.add("is-active", "is-drifting");
+        prev.classList.remove("is-active");
+        setTimeout(function () {
+          if (prev.classList.contains("is-active")) return; /* it came round again already */
+          prev.classList.remove("is-drifting");
+          if (prev.classList.contains("is-video") && heroVideo) heroVideo.pause();
+          clearSlide(prev);
+        }, FADE_MS);
+        currentSlide = index;
+        runSlide();
+      };
+      var advance = function () {
+        clearTimeout(heroTimer);
+        if (document.hidden || !heroVisible) { heroTimer = setTimeout(advance, 1000); return; }
+        var index = (currentSlide + 1) % slides.length;
+        buildSlide(slides[index]);
+        if (!slideReady(slides[index])) { heroTimer = setTimeout(advance, 350); return; }
+        showSlide(index);
+      };
+      var runSlide = function () {
+        clearTimeout(heroTimer);
+        var slide = slides[currentSlide];
+        buildSlide(slides[(currentSlide + 1) % slides.length]); /* fetch the next picture while this one is up */
+        if (slide.classList.contains("is-video") && heroVideo) {
+          try { heroVideo.currentTime = 0; } catch (e) { /* not seekable yet */ }
+          var playing = heroVideo.play();
+          if (playing && playing.catch) playing.catch(function () { advance(); }); /* autoplay refused: go to the photos */
+          heroTimer = setTimeout(advance, ((heroVideo.duration || 7) + 1.5) * 1000); /* in case "ended" never fires */
+        } else {
+          heroTimer = setTimeout(advance, PHOTO_MS);
+        }
+      };
+      if (heroVideo) {
+        heroVideo.addEventListener("ended", function () {
+          if (slides[currentSlide].classList.contains("is-video")) advance();
+        });
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          heroVisible = entries[0].isIntersecting;
+        }, { threshold: 0.15 }).observe(hero);
+      }
+      var startHero = function () {
+        if (heroStarted) return;
+        heroStarted = true;
+        slides[currentSlide].classList.add("is-drifting");
+        runSlide();
+      };
+      if (siteReady) startHero(); else document.addEventListener("site:ready", startHero);
     }
   }
 

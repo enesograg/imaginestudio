@@ -24,7 +24,29 @@ export default async function handler(req, res) {
       });
       return { type: r.type, keys: Object.keys(r.presignedUrlPayload || {}) };
     });
-    await step("del", async () => { await del([name, "selftest/presigned.txt"]); return (await list({ prefix: "selftest/" })).blobs.length + " left"; });
+    // the large-file path the admin's browser takes: ask for a one-time address, then send the file to it with a plain request
+    let ticket = null;
+    await step("ticketUpload", async () => {
+      const { mediaUploadTicket } = await import("../lib/store.mjs");
+      ticket = await mediaUploadTicket("selftest.mp4", "video/mp4", 1024 * 1024);
+      const sent = await fetch(ticket.url, { method: "PUT", headers: ticket.headers, body: new Uint8Array(2048).fill(7) });
+      const g = sent.ok ? await get(ticket.ref.slice(5), { access: "private" }) : null;
+      return { status: sent.status, reply: sent.ok ? Object.keys(await sent.json()) : (await sent.text()).slice(0, 300), storedType: g && g.headers.get("content-type"), storedBytes: g && (await new Response(g.stream).arrayBuffer()).byteLength };
+    });
+    await step("ticketWrongType", async () => {
+      const { mediaUploadTicket } = await import("../lib/store.mjs");
+      const t = await mediaUploadTicket("selftest-bad.mp4", "video/mp4", 1024 * 1024);
+      const sent = await fetch(t.url, { method: "PUT", headers: { ...t.headers, "x-content-type": "text/html" }, body: "<p>no</p>" });
+      if (sent.ok) await del([t.ref.slice(5)]);
+      return { status: sent.status };
+    });
+    await step("browserAllowed", async () => {
+      if (!ticket) return "no ticket";
+      const origin = "https://" + req.headers.host;
+      const pre = await fetch(ticket.url, { method: "OPTIONS", headers: { Origin: origin, "Access-Control-Request-Method": "PUT", "Access-Control-Request-Headers": Object.keys(ticket.headers).join(",") } });
+      return { status: pre.status, origin: pre.headers.get("access-control-allow-origin"), methods: pre.headers.get("access-control-allow-methods"), headers: pre.headers.get("access-control-allow-headers") };
+    });
+    await step("del", async () => { await del([name, "selftest/presigned.txt", ...(ticket ? [ticket.ref.slice(5)] : [])]); return (await list({ prefix: "selftest/" })).blobs.length + " left"; });
   } catch (e) {
     out.fatal = String(e && e.message);
   }

@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090a">
   <title>Site admin</title>
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +17,7 @@
   <!-- Sign in -->
   <main class="login" id="login" hidden>
     <form class="login-card" id="login-form">
-      <p class="brand"><b id="login-brand">Lee’s</b><span>Site admin</span></p>
+      <p class="brand"><b>Lee’s</b><span>Site admin</span></p>
       <div id="login-setup" class="notice" hidden></div>
       <label for="password">Password</label>
       <input id="password" type="password" autocomplete="current-password" required>
@@ -26,33 +27,27 @@
     </form>
   </main>
 
-  <!-- The editor -->
+  <!-- The admin. On a phone: a top bar, the screen, and a tab bar along the bottom.
+       On a computer: a sidebar with every section, and the screen beside it. -->
   <div class="app" id="app" hidden>
-    <aside class="side">
-      <p class="brand"><b id="side-brand">Lee’s</b><span>Site admin</span></p>
-      <nav id="nav" aria-label="Sections"></nav>
-      <div class="side-foot">
-        <a class="quiet" href="/" target="_blank" rel="noopener">Open the live site ↗</a>
-        <button class="quiet" id="logout" type="button">Sign out</button>
+    <header class="top">
+      <button class="back" id="back" type="button" aria-label="Back" hidden></button>
+      <p class="brand"><b id="brand">Lee’s</b><span>Admin</span></p>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="top-actions">
+        <button class="btn" id="preview" type="button">Preview</button>
+        <button class="btn solid" id="publish" type="button">Publish</button>
       </div>
-    </aside>
+    </header>
 
-    <div class="main">
-      <header class="bar">
-        <button class="menu-btn" id="menu-btn" type="button" aria-label="Sections">☰</button>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-        <div class="bar-actions">
-          <button class="btn" id="preview" type="button">Preview</button>
-          <button class="btn solid" id="publish" type="button">Publish</button>
-        </div>
-      </header>
-      <div class="banner" id="banner" hidden></div>
-      <section class="panel" id="panel"></section>
-    </div>
+    <nav class="side" id="side" aria-label="Sections"></nav>
+
+    <main class="view" id="view"></main>
+
+    <nav class="tabs" id="tabs" aria-label="Main"></nav>
   </div>
 
-  <!-- Pickers and confirmations -->
-  <dialog class="modal" id="modal"></dialog>
+  <dialog class="sheet" id="sheet" tabindex="-1"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="/admin/admin.js"></script>

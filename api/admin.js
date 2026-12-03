@@ -8,7 +8,7 @@
 //   GET  history     saved versions, newest first
 //   GET  version     ?id=...  the content of one saved version
 //   POST put         ?name=...&type=...  body: the file (up to 4 MB). Stores a photo or small video.
-//   POST upload      handshake for uploading a larger file straight from the browser to storage
+//   POST upload      { name, type, size }  a one-time address for sending a larger file straight from the browser to storage
 //   GET  media       ?p=media/<file>  an uploaded file, for the editor and previews (storage is private)
 //   GET  enquiries   messages sent through the contact form, newest first
 //   POST enquiry-delete  { id }
@@ -18,7 +18,7 @@
 import { Readable } from "node:stream";
 import { checkPassword, clearSessionCookie, isSignedIn, newSessionCookie, passwordConfigured, sameOrigin } from "../lib/auth.mjs";
 import {
-  contentVersion, deleteEnquiry, latestVersion, listEnquiries, listVersions, loadVersion, openMedia, pruneVersions,
+  contentVersion, deleteEnquiry, latestVersion, listEnquiries, listVersions, loadVersion, mediaUploadTicket, openMedia, pruneVersions,
   saveMedia, saveVersion, seedContent, seedModifiedAt, storageMode, versionTime,
 } from "../lib/store.mjs";
 import { validateContent } from "../lib/validate.mjs";
@@ -125,24 +125,17 @@ export default async function handler(req, res) {
 
     if (action === "upload" && req.method === "POST") {
       if (storage !== "blob") return res.status(503).json({ error: "Storage is not set up, so files cannot be uploaded" });
-      const { handleUploadPresigned } = await import("@vercel/blob/client");
-      const { issueSignedToken } = await import("@vercel/blob");
-      const json = await handleUploadPresigned({
-        body: req.body,
-        request: req,
-        getSignedToken: async (pathname) => {
-          if (!/^media\/[a-z0-9][a-z0-9._-]*$/i.test(pathname)) throw new Error("Bad file name");
-          return { token: await issueSignedToken({ pathname, operations: ["put"], allowedContentTypes: UPLOAD_TYPES, maximumSizeInBytes: UPLOAD_MAX }) };
-        },
-      });
-      return res.status(200).json(json);
+      const { name, type, size } = req.body || {};
+      if (!UPLOAD_TYPES.includes(type)) return res.status(400).json({ error: "That kind of file cannot be uploaded" });
+      if (!(Number(size) > 0) || Number(size) > UPLOAD_MAX) return res.status(400).json({ error: "That file is too large. Videos can be up to 200 MB." });
+      return res.status(200).json(await mediaUploadTicket(String(name || "file"), type, UPLOAD_MAX));
     }
 
     if (action === "media" && req.method === "GET") {
       if (storage !== "blob") return res.status(404).json({ error: "Not found" });
       const file = await openMedia(String(req.query.p || ""), req.headers.range);
       if (!file) return res.status(404).json({ error: "Not found" });
-      res.statusCode = file.status === 206 ? 206 : 200;
+      res.statusCode = file.range ? 206 : 200;
       res.setHeader("Content-Type", file.contentType);
       res.setHeader("Cache-Control", "private, max-age=3600");
       res.setHeader("Accept-Ranges", "bytes");

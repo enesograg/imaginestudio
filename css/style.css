@@ -957,3 +957,27 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline-color:
 .pinstripe::before, .pinstripe::after { opacity: 0.95; }
 .footer-mark { color: rgba(211, 22, 42, 0.16); }
 .ig-card.big { border-color: rgba(211, 22, 42, 0.55); background: linear-gradient(180deg, rgba(211, 22, 42, 0.12), rgba(211, 22, 42, 0)); }
+
+/* --- notice bar: one optional line across the very top of every page (set in the admin) --- */
+.notice-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1200; height: 36px; padding: 0 16px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--accent); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; letter-spacing: 0.12em;
+  text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+a.notice-bar:hover { background: var(--accent-hover); }
+.has-notice .nav { top: 36px; }
+.has-notice .page-head { padding-top: calc(clamp(110px, 16vh, 160px) + 36px); }
+.has-notice .mobile-menu { padding-top: calc(var(--pad) + 36px); }
+
+/* --- upcoming: where to find Lee next (home page, only when something is listed) --- */
+.upcoming { display: flex; flex-direction: column; }
+.upcoming li { display: grid; grid-template-columns: minmax(120px, 0.6fr) 1.4fr 1fr; gap: 8px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line-soft); }
+.upcoming li:last-child { border-bottom: 1px solid var(--line-soft); }
+.upcoming .when { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); }
+.upcoming .what { font-family: var(--font-head); font-weight: 700; font-size: clamp(1.3rem, 2.2vw, 1.8rem); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; }
+.upcoming .where { color: var(--muted); }
+@media (max-width: 700px) { .upcoming li { grid-template-columns: 1fr; gap: 4px; } }
+
+/* a field people never see or fill in; bots do, which is how the form tells them apart */
+.field.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

@@ -21,6 +21,7 @@ const { publishedContent, seedContent } = await import("../lib/store.mjs");
 const { isSignedIn, newSessionCookie } = await import("../lib/auth.mjs");
 const admin = (await import("../api/admin.js")).default;
 const preview = (await import("../api/preview.js")).default;
+const enquiry = (await import("../api/enquiry.js")).default;
 
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json",
@@ -51,7 +52,8 @@ async function vercelise(req, res, url, rawBody) {
     const chunks = [];
     for await (const c of req) chunks.push(c);
     const text = Buffer.concat(chunks).toString("utf8");
-    try { req.body = text ? JSON.parse(text) : {}; } catch { req.body = {}; }
+    if (String(req.headers["content-type"] || "").startsWith("application/octet-stream")) req.body = Buffer.concat(chunks);
+    else { try { req.body = text ? JSON.parse(text) : {}; } catch { req.body = {}; } }
   }
   res.status = (code) => { res.statusCode = code; return res; };
   res.json = (obj) => { res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj)); return res; };
@@ -69,18 +71,6 @@ http.createServer(async (req, res) => {
       req.headers.cookie = [req.headers.cookie, cookie.split(";")[0]].filter(Boolean).join("; ");
     }
 
-    // local uploads (the hosted site uploads straight to Blob storage instead)
-    if (p === "/api/admin/upload-local" && req.method === "PUT") {
-      if (!isSignedIn(req)) { res.writeHead(401); return res.end(); }
-      const name = String(url.searchParams.get("name") || "file").replace(/[^a-z0-9._-]/gi, "-");
-      const unique = Date.now().toString(36) + "-" + name;
-      fs.mkdirSync(MEDIA, { recursive: true });
-      const chunks = [];
-      for await (const c of req) chunks.push(c);
-      fs.writeFileSync(path.join(MEDIA, unique), Buffer.concat(chunks));
-      res.writeHead(200, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ url: "/_media/" + unique }));
-    }
     if (p.startsWith("/_media/")) return sendFile(req, res, path.join(MEDIA, path.basename(p)));
 
     if (p.startsWith("/api/admin/")) {
@@ -89,6 +79,7 @@ http.createServer(async (req, res) => {
       return admin(req, res);
     }
     if (p === "/api/preview") { await vercelise(req, res, url); return preview(req, res); }
+    if (p === "/api/enquiry") { await vercelise(req, res, url); return enquiry(req, res); }
 
     // which version the LIVE site is showing, so the admin can tell when a publish has landed
     if (p === "/version.json") {
@@ -105,7 +96,7 @@ http.createServer(async (req, res) => {
     if (pageKey) {
       const { content } = await publishedContent();
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
-      return res.end(renderPage(content, pageKey));
+      return res.end(renderPage(content, pageKey, { inbox: "/api/enquiry" }));
     }
     if (p === "/admin") { res.writeHead(302, { Location: "/admin/" }); return res.end(); }
 

@@ -11,7 +11,12 @@
     "phone": "",
     "formspreeId": "",
     "navCta": "Book a shoot",
-    "footerText": "Lowriders, bikes and street cars, shot by one person. Melbourne and around Victoria."
+    "footerText": "Lowriders, bikes and street cars, shot by one person. Melbourne and around Victoria.",
+    "notice": {
+      "show": false,
+      "text": "",
+      "link": ""
+    }
   },
   "look": {
     "accent": "#d3162a",
@@ -682,6 +687,11 @@
           "category": "burnouts"
         }
       ]
+    },
+    "upcoming": {
+      "label": "Where I’ll be",
+      "heading": "Coming up",
+      "items": []
     },
     "reviews": {
       "label": "05 · Kind words",

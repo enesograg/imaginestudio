@@ -4,78 +4,90 @@ Everything visitors see can be changed from the admin. No code.
 
 ## Opening it
 
-In the project folder, double-click **open-admin.bat**. A black window appears and the admin opens in your browser. Leave the black window open while you work, and close it when you are done.
+Go to **www.leesphotography.com.au/admin** on your phone or computer and sign in with the admin password. You stay signed in on that device for a week.
 
-There is no password: the admin only works on the computer it is running on.
+On a phone it works like an app: tabs along the bottom, and a red **+** in the middle for adding photos or a video. On a computer the same things are in a list down the left side.
+
+Tip: on a phone, open the admin, then use your browser's "Add to Home Screen" so it sits beside your other apps.
 
 ## The two buttons that matter
 
 - **Preview** saves what you have as a draft and opens it as real pages in a new tab. The live site is not touched. Use it as often as you like.
-- **Publish** puts your changes on the live site. It takes about a minute. The dot at the top turns green and says "Live" when it is done.
+- **Publish** puts your changes on the live site. It takes about a minute. The Home screen says "Your site is live and up to date" when it is done.
 
-If you close the page with changes you have not saved, the browser warns you first.
+Nothing you change is visible to visitors until you press Publish. If you close the page before saving, your work is kept on that device and picked up next time you open the admin.
 
-## What's where
+## The tabs
 
-| Section | What it's for |
+| Tab | What it's for |
 |---|---|
-| **Overview** | What is live right now, and every earlier version. Load an old one to bring it back. |
-| **Site details** | Business name, logo words, Instagram, email, phone, the footer line, the picture shown when a link is shared |
-| **Colours** | The accent red, background and text colours |
-| **Photos** | Every photo on the site: add, title, categorise, reorder, hide, remove |
-| **Hero** | The opening screen: headline, buttons, the video clip, and the order of the slides |
-| **Videos** | The vertical videos, and the wording on the Videos page |
-| **Home page** | The intro, featured shoots, moving banner, "What I shoot" cards, reviews, closing banner |
-| **Photos page** | The wording at the top of the Photos page |
-| **Services page** | Services, "How it works", and the questions |
-| **About page** | Your picture and your story |
-| **Contact page** | The wording around the enquiry form |
+| **Home** | Whether your changes are live, shortcuts to the common jobs, and quick edits |
+| **Photos** | Every photo on the site, as a grid. Tap one to edit it. |
+| **+** | Add photos or a video |
+| **Messages** | What people send through the contact form on your site |
+| **More** | Videos, the opening screen, each page's wording, your contact details, colours, history |
 
-## Photos
+## Adding photos
 
-**Adding.** Drop photos onto the box, or click **choose files**. Straight off the camera is fine: they are resized in your browser before they upload. New photos land at the front of the list.
+Tap **+**, then **Photos**, and pick one or many. Straight off the camera or phone is fine: they are resized before they upload. After they upload you get one quick screen per photo to give it a title and categories. New photos go to the front of the Photos page.
 
-**Editing.** Click a photo.
+## Editing a photo
+
+Tap it in the Photos grid.
 
 - **Title** shows under the photo and in the viewer.
-- **Small label** is the short word beside the title, like "Lowriders".
-- **Description** says what is in the photo, for people using screen readers and for search engines. Write what you would say out loud: "Black lowrider on three wheels under palm trees".
 - **Categories** decide which filter buttons show it.
-- **Show on the Photos page**: untick to keep a photo for the hero or a feature without listing it in the gallery.
-- **Phone crop** (wide photos only): on phones the hero shows a tall slice of a wide photo. Slide to choose which part, then press **Re-cut for phones**.
-- **Darken the bottom left in the hero**: tick this when the photo's own watermark sits bottom left, so it does not clash with the headline.
+- **On the Photos page**: turn off to keep a photo for the opening screen only.
+- **In the hero slideshow**: adds it to the big opening screen of the home page.
+- **Featured on the home page**: adds it to "Recent shoots".
+- **Small label** is the short word beside the title, like "Lowriders".
+- **Describe the photo** says what is in it, for people using screen readers and for Google. Write what you would say out loud: "Black lowrider on three wheels under palm trees".
+- **On phones** (wide photos only): phones show a tall slice of a wide photo in the opening screen. Slide to choose which part, then press **Update crop**.
+- **Order**: move it first, earlier or later. On a computer you can also drag photos around the grid.
 
-**Order.** Drag a photo to move it. The order here is the order on the Photos page.
+**Several at once.** Tap **Select**, tap the photos, then use the bar at the bottom to hide, show, add to the hero, take out of the hero, or delete.
 
-**Categories.** The list under the photos. Adding one adds a filter button.
-
-## Hero
-
-The **Slides** list plays top to bottom, then starts again. The first one is what people see when the page opens. Use the arrows to reorder, the cross to take one out, and the buttons underneath to add photos or the clip.
-
-The **video clip** plays as one of the slides, silent. Keep it under about ten seconds and steady. Shaky footage looks bad at that size.
-
-In the headline, put `*stars*` around a word to show it in the Old English accent style: `and *burnouts*`.
+A star on a photo means it is in the hero slideshow. A faded photo is hidden from the Photos page.
 
 ## Videos
 
-**Upload a video**, then give it a title and labels. A still is grabbed from the video automatically; replace it under "Still shown before it plays" if it caught a poor frame.
+Tap **+**, then **Video**. Give it a title and labels. A still is grabbed from the video automatically; replace it under "Still shown before it plays" if it caught a poor frame.
 
-Videos are uploaded as they are, and each one also plays silently on its tile. Short and already compressed (as exported for Instagram) is ideal. A long or very large file makes the home page slow to load.
+Videos are stored as they are, up to 200 MB, and each one also plays silently on its tile. Short and already compressed (as exported for Instagram) is ideal. A long or very large file makes the home page slow to load.
 
-## Reviews
+To use a video as the clip in the opening screen, open it and turn on **Use as the hero clip**. Keep that one short and steady.
 
-Home page, Reviews. Only add real ones, in the client's own words. The section stays hidden while the list is empty.
+## Opening screen (More, Opening screen)
 
-## Contact details and the enquiry form
+The headline, the buttons, and the slideshow behind them. The slideshow plays top to bottom, then starts again. The first one is what people see when the page opens. Use the arrows to reorder and the cross to take one out.
 
-Site details. Leave email or phone empty and it is simply not shown.
+In the headline, put `*stars*` around a word to show it in the Old English style: `and *burnouts*`.
 
-The enquiry form works in three ways, depending on what you have filled in:
+## Messages
 
-1. With a **Formspree form id** (free at formspree.io), the form emails you.
-2. With no form id but an **email address**, it opens the visitor's own email app with the message written.
-3. With neither, it copies the message so the visitor can paste it into an Instagram message.
+When someone fills in the contact form on your site, it lands here. A red number on the tab means there are new ones. Tap their email, phone or Instagram name to reply, or **Copy contact**. Delete a message once you have dealt with it.
+
+Messages are not emailed to you, so check this tab. (If you would rather get them by email, there is a Formspree option under More, Site details. Messages then go to your email and stop arriving here.)
+
+## Notice bar (More, Notice bar)
+
+One line across the very top of every page. Good for news: where you'll be this weekend, or that bookings are open. Turn it on, write the line, and choose where tapping it goes.
+
+## Coming up (More, Coming up)
+
+A list on your home page of where people can find you next: when, what, where. It only shows when something is listed, so clear it out when the dates have passed.
+
+## Reviews (More, Reviews)
+
+Only add real ones, in the client's own words. The section stays hidden while the list is empty.
+
+## Contact details (More, Site details)
+
+Instagram, email and phone. Leave email or phone empty and it is simply not shown.
+
+## History (More, History)
+
+Every save is kept. If a change looks wrong on the live site, find the version from before, press **Load**, then **Publish**.
 
 ## House rules for the wording
 
@@ -86,7 +98,7 @@ The enquiry form works in three ways, depending on what you have filled in:
 
 ## If something goes wrong
 
-- **A change looks wrong on the live site.** Overview, find the version from before, **Load**, then **Publish**.
-- **"Saved, but it could not be pushed"** means the computer could not reach GitHub. Check the internet connection and press Publish again.
-- **Published, but the site has not changed after a few minutes.** Hard refresh the page first (Ctrl+Shift+R). If it is still old, publish again.
-- **The admin will not open.** Make sure the black window from open-admin.bat is still open. If it closed, double-click the file again.
+- **"Wrong password".** Passwords are case sensitive. If it is lost, whoever looks after the hosting can set a new one.
+- **Published, but the site has not changed after a few minutes.** Refresh the page first. If it is still old, press Publish again.
+- **A video will not upload.** Check it is under 200 MB and that you are on a steady connection, then try again. Wi-Fi is better than mobile data for videos.
+- **A change looks wrong on the live site.** More, History, load the version from before, Publish.

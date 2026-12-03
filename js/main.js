@@ -549,16 +549,19 @@
   }
 
   /* ---------- contact form ---------- */
-  /* Three modes, picked from the form's own attributes:
+  /* Four modes, picked from the form's own attributes:
        1. action has a real Formspree id      -> posts normally
-       2. no Formspree id, data-mailto is set -> opens the visitor's email app
-       3. neither (no inbox known yet)        -> copies the enquiry so it can be pasted into an Instagram message */
+       2. data-inbox is set                   -> sends the enquiry to the site, where it shows in the admin's Messages
+       3. no inbox, data-mailto is set        -> opens the visitor's email app
+       4. none of those                       -> copies the enquiry so it can be pasted into an Instagram message */
   var form = document.querySelector(".contact-form");
   if (form) {
     var formAction = form.getAttribute("action") || "";
     var formMailto = form.getAttribute("data-mailto") || "";
     var formUnwired = formAction.indexOf("YOUR_FORM_ID") !== -1;
-    var copyMode = formUnwired && !formMailto;
+    var formInbox = form.getAttribute("data-inbox") || "";
+    var formLoadedAt = Date.now();
+    var copyMode = formUnwired && !formMailto && !formInbox;
     var submitBtn = form.querySelector('button[type="submit"]');
     var formStatus = form.querySelector(".form-status");
     if (copyMode && submitBtn) submitBtn.firstChild.nodeValue = "Copy enquiry ";
@@ -567,6 +570,28 @@
       if (!formUnwired) return;
       e.preventDefault();
       var get = function (name) { var el = form.querySelector('[name="' + name + '"]'); return el ? el.value : ""; };
+      if (formInbox) {
+        if (submitBtn) submitBtn.disabled = true;
+        if (formStatus) formStatus.textContent = "Sending…";
+        fetch(formInbox, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: get("name"), contact: get("contact"), phone: get("phone"), date: get("date"), service: get("service"),
+            message: get("message"), website: get("website"), elapsed: Date.now() - formLoadedAt
+          })
+        }).then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+          .then(function (out) {
+            if (!out.ok) throw new Error(out.data && out.data.error);
+            form.reset();
+            if (formStatus) formStatus.textContent = "Sent. I’ll get back to you soon.";
+          })
+          .catch(function (err) {
+            if (formStatus) formStatus.textContent = (err && err.message) || "That did not send. Message me on Instagram instead.";
+          })
+          .then(function () { if (submitBtn) submitBtn.disabled = false; });
+        return;
+      }
       var text =
         "Name: " + get("name") + "\nContact: " + get("contact") + "\nPhone: " + get("phone") +
         "\nAbout: " + get("service") + "\nDate: " + get("date") + "\n\n" + get("message");

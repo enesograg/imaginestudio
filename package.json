@@ -1,0 +1,15 @@
+{
+  "name": "lees-photography",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lee's Photography: static site generated from content, with an admin to edit it.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  },
+  "engines": { "node": ">=20" }
+}

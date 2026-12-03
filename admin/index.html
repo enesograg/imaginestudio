@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Site admin</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+  <!-- Sign in -->
+  <main class="login" id="login" hidden>
+    <form class="login-card" id="login-form">
+      <p class="brand"><b id="login-brand">Lee’s</b><span>Site admin</span></p>
+      <div id="login-setup" class="notice" hidden></div>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="btn solid" type="submit">Sign in</button>
+      <p class="error" id="login-error" role="alert"></p>
+      <a class="quiet" href="/">Back to the site</a>
+    </form>
+  </main>
+
+  <!-- The editor -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <p class="brand"><b id="side-brand">Lee’s</b><span>Site admin</span></p>
+      <nav id="nav" aria-label="Sections"></nav>
+      <div class="side-foot">
+        <a class="quiet" href="/" target="_blank" rel="noopener">Open the live site ↗</a>
+        <button class="quiet" id="logout" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="bar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Sections">☰</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <div class="bar-actions">
+          <button class="btn" id="preview" type="button">Preview</button>
+          <button class="btn solid" id="publish" type="button">Publish</button>
+        </div>
+      </header>
+      <div class="banner" id="banner" hidden></div>
+      <section class="panel" id="panel"></section>
+    </div>
+  </div>
+
+  <!-- Pickers and confirmations -->
+  <dialog class="modal" id="modal"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

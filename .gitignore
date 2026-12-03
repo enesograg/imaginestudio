@@ -7,3 +7,15 @@ Thumbs.db
 
 # Raw originals dropped in for sorting. Never published.
 incoming/
+
+# Local link to the hosting project and pulled env files. Never committed.
+.vercel
+.env*
+
+# Installed packages and generated output. The pages are built from content by scripts/build.mjs.
+node_modules/
+dist/
+
+# Local admin testing (scripts/dev.mjs) and scratch reference copies.
+.local-store/
+.ref/

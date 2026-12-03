@@ -1,0 +1,879 @@
+{
+  "site": {
+    "name": "Lee’s Photography",
+    "logoMain": "Lee’s",
+    "logoTag": "Photography",
+    "url": "https://www.leesphotography.com.au",
+    "shareImage": "assets/img/full/lee-20.jpg",
+    "instagram": "leesphotography1",
+    "location": "Melbourne",
+    "email": "",
+    "phone": "",
+    "formspreeId": "",
+    "navCta": "Book a shoot",
+    "footerText": "Lowriders, bikes and street cars, shot by one person. Melbourne and around Victoria."
+  },
+  "look": {
+    "accent": "#d3162a",
+    "accentHover": "#e8283c",
+    "accentBright": "#ff4b55",
+    "background": "#09090a",
+    "text": "#eef0f1"
+  },
+  "categories": [
+    {
+      "key": "lowriders",
+      "label": "Lowriders"
+    },
+    {
+      "key": "bikes",
+      "label": "Bikes"
+    },
+    {
+      "key": "burnouts",
+      "label": "Burnouts"
+    },
+    {
+      "key": "cruises",
+      "label": "Cruises"
+    },
+    {
+      "key": "night",
+      "label": "Night"
+    },
+    {
+      "key": "streetcars",
+      "label": "Street cars"
+    }
+  ],
+  "photos": [
+    {
+      "id": "27",
+      "full": "assets/img/full/lee-27.jpg",
+      "thumb": "assets/img/lee-27.jpg",
+      "w": 1100,
+      "h": 597,
+      "title": "Front end up at sunset",
+      "alt": "Lowrider Cadillac with its front end in the air beside a custom Harley at sunset",
+      "tag": "Lowriders",
+      "cats": [
+        "lowriders"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-27.jpg",
+      "shadeCorner": true
+    },
+    {
+      "id": "20",
+      "full": "assets/img/full/lee-20.jpg",
+      "thumb": "assets/img/lee-20.jpg",
+      "w": 1100,
+      "h": 618,
+      "title": "Halloween at Docklands",
+      "alt": "Black lowrider parked by the water at night with a crew in Halloween masks",
+      "tag": "Night shoot",
+      "cats": [
+        "night",
+        "lowriders"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-20.jpg"
+    },
+    {
+      "id": "08",
+      "full": "assets/img/full/lee-08.jpg",
+      "thumb": "assets/img/lee-08.jpg",
+      "w": 825,
+      "h": 1100,
+      "title": "Three-wheeling at Beacon Cove",
+      "alt": "Black lowrider on three wheels turning under a row of palm trees",
+      "tag": "Lowriders",
+      "cats": [
+        "lowriders"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "24",
+      "full": "assets/img/full/lee-24.jpg",
+      "thumb": "assets/img/lee-24.jpg",
+      "w": 1100,
+      "h": 720,
+      "title": "Blue smoke",
+      "alt": "Rider doing a burnout on a red Harley in a cloud of blue smoke",
+      "tag": "Burnouts",
+      "cats": [
+        "burnouts",
+        "bikes"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-24.jpg"
+    },
+    {
+      "id": "06",
+      "full": "assets/img/full/lee-06.jpg",
+      "thumb": "assets/img/lee-06.jpg",
+      "w": 825,
+      "h": 1100,
+      "title": "Burnout at Tatura",
+      "alt": "Rider with a fist in the air doing a burnout in front of a crowd, black and white",
+      "tag": "Burnouts",
+      "cats": [
+        "burnouts",
+        "bikes"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "13",
+      "full": "assets/img/full/lee-13.jpg",
+      "thumb": "assets/img/lee-13.jpg",
+      "w": 1100,
+      "h": 735,
+      "title": "Three in the car park",
+      "alt": "Three lowriders lined up in a car park, two of them on three wheels",
+      "tag": "Lowriders",
+      "cats": [
+        "lowriders"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-13.jpg",
+      "shadeCorner": true
+    },
+    {
+      "id": "03",
+      "full": "assets/img/full/lee-03.jpg",
+      "thumb": "assets/img/lee-03.jpg",
+      "w": 825,
+      "h": 1100,
+      "title": "Rolling shot on the Harley",
+      "alt": "Rider on a black Harley passing a row of palm trees",
+      "tag": "Bikes",
+      "cats": [
+        "bikes"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "17",
+      "full": "assets/img/full/lee-17.jpg",
+      "thumb": "assets/img/lee-17.jpg",
+      "w": 1100,
+      "h": 696,
+      "title": "Cruise through Bright",
+      "alt": "Red convertible lowrider leading a line of cars through a country town",
+      "tag": "Cruises",
+      "cats": [
+        "cruises",
+        "lowriders"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-17.jpg"
+    },
+    {
+      "id": "19",
+      "full": "assets/img/full/lee-19.jpg",
+      "thumb": "assets/img/lee-19.jpg",
+      "w": 1100,
+      "h": 618,
+      "title": "Halloween, black and white",
+      "alt": "Four people in Halloween masks sitting in a lowrider at night, black and white",
+      "tag": "Night shoot",
+      "cats": [
+        "night"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-19.jpg"
+    },
+    {
+      "id": "01",
+      "full": "assets/img/full/lee-01.jpg",
+      "thumb": "assets/img/lee-01.jpg",
+      "w": 873,
+      "h": 1100,
+      "title": "Lowrider and Harley at sunset",
+      "alt": "Custom Harley parked in front of a green lowrider under a sunset sky",
+      "tag": "Lowriders",
+      "cats": [
+        "lowriders",
+        "bikes"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "02",
+      "full": "assets/img/full/lee-02.jpg",
+      "thumb": "assets/img/lee-02.jpg",
+      "w": 1100,
+      "h": 733,
+      "title": "Burnout on the black Harley",
+      "alt": "Black Harley doing a burnout while two people film on their phones",
+      "tag": "Burnouts",
+      "cats": [
+        "burnouts",
+        "bikes"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-02.jpg"
+    },
+    {
+      "id": "11",
+      "full": "assets/img/full/lee-11.jpg",
+      "thumb": "assets/img/lee-11.jpg",
+      "w": 851,
+      "h": 1100,
+      "title": "Parked up by the pier",
+      "alt": "Row of lowriders parked near a pier, black and white",
+      "tag": "Lowriders",
+      "cats": [
+        "lowriders"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "26",
+      "full": "assets/img/full/lee-26.jpg",
+      "thumb": "assets/img/lee-26.jpg",
+      "w": 1100,
+      "h": 648,
+      "title": "Yellow Commodore",
+      "alt": "Yellow Holden Commodore on a rooftop car park",
+      "tag": "Street cars",
+      "cats": [
+        "streetcars"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-26.jpg",
+      "shadeCorner": true
+    },
+    {
+      "id": "05",
+      "full": "assets/img/full/lee-05.jpg",
+      "thumb": "assets/img/lee-05.jpg",
+      "w": 898,
+      "h": 1100,
+      "title": "Burnout in the street",
+      "alt": "Two people on a Harley doing a burnout while a crowd films, black and white",
+      "tag": "Burnouts",
+      "cats": [
+        "burnouts",
+        "bikes"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "16",
+      "full": "assets/img/full/lee-16.jpg",
+      "thumb": "assets/img/lee-16.jpg",
+      "w": 825,
+      "h": 1100,
+      "title": "Cadillac by the water",
+      "alt": "White and blue lowrider Cadillac parked beside a pond",
+      "tag": "Lowriders",
+      "cats": [
+        "lowriders"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "21",
+      "full": "assets/img/full/lee-21.jpg",
+      "thumb": "assets/img/lee-21.jpg",
+      "w": 1100,
+      "h": 733,
+      "title": "Burnout at Queenscliff",
+      "alt": "Bike doing a burnout beside a red convertible lowrider on a cruise",
+      "tag": "Cruises",
+      "cats": [
+        "cruises",
+        "burnouts"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-21.jpg"
+    },
+    {
+      "id": "28",
+      "full": "assets/img/full/lee-28.jpg",
+      "thumb": "assets/img/lee-28.jpg",
+      "w": 825,
+      "h": 1100,
+      "title": "Harley at The Bluestone Manor",
+      "alt": "Black and chrome Harley parked in front of an ivy covered bluestone building",
+      "tag": "Bikes",
+      "cats": [
+        "bikes"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "09",
+      "full": "assets/img/full/lee-09.jpg",
+      "thumb": "assets/img/lee-09.jpg",
+      "w": 1100,
+      "h": 881,
+      "title": "Leading the cruise",
+      "alt": "Lowrider Cadillac with its front wheels off the ground ahead of a line of cars, black and white",
+      "tag": "Cruises",
+      "cats": [
+        "lowriders",
+        "cruises"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-09.jpg"
+    },
+    {
+      "id": "18",
+      "full": "assets/img/full/lee-18.jpg",
+      "thumb": "assets/img/lee-18.jpg",
+      "w": 1100,
+      "h": 618,
+      "title": "Halloween, up close",
+      "alt": "People in Halloween masks leaning out of a lowrider lit red inside",
+      "tag": "Night shoot",
+      "cats": [
+        "night"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-18.jpg"
+    },
+    {
+      "id": "04",
+      "full": "assets/img/full/lee-04.jpg",
+      "thumb": "assets/img/lee-04.jpg",
+      "w": 825,
+      "h": 1100,
+      "title": "Convertible on three wheels",
+      "alt": "Green convertible lowrider on three wheels on a beach road",
+      "tag": "Lowriders",
+      "cats": [
+        "lowriders"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "25",
+      "full": "assets/img/full/lee-25.jpg",
+      "thumb": "assets/img/lee-25.jpg",
+      "w": 1100,
+      "h": 720,
+      "title": "Burnout from behind",
+      "alt": "Rider doing a burnout on a black and gold Harley, seen from behind",
+      "tag": "Burnouts",
+      "cats": [
+        "burnouts",
+        "bikes"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-25.jpg"
+    },
+    {
+      "id": "14",
+      "full": "assets/img/full/lee-14.jpg",
+      "thumb": "assets/img/lee-14.jpg",
+      "w": 825,
+      "h": 1100,
+      "title": "On the cruise",
+      "alt": "Two men in a convertible lowrider, one throwing a peace sign, black and white",
+      "tag": "Cruises",
+      "cats": [
+        "cruises",
+        "lowriders"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "22",
+      "full": "assets/img/full/lee-22.jpg",
+      "thumb": "assets/img/lee-22.jpg",
+      "w": 1100,
+      "h": 825,
+      "title": "Burn City tank",
+      "alt": "Close up of a red and black painted motorcycle tank lettered Burn City",
+      "tag": "Bikes",
+      "cats": [
+        "bikes"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-22.jpg"
+    },
+    {
+      "id": "07",
+      "full": "assets/img/full/lee-07.jpg",
+      "thumb": "assets/img/lee-07.jpg",
+      "w": 825,
+      "h": 1100,
+      "title": "Rolling shot on the cruise",
+      "alt": "Lowrider on the move with a passenger pointing a camera back, black and white",
+      "tag": "Cruises",
+      "cats": [
+        "lowriders",
+        "cruises"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "10",
+      "full": "assets/img/full/lee-10.jpg",
+      "thumb": "assets/img/lee-10.jpg",
+      "w": 909,
+      "h": 909,
+      "title": "Burnout, close up",
+      "alt": "Rider doing a burnout on a chrome Harley with people watching, black and white",
+      "tag": "Burnouts",
+      "cats": [
+        "burnouts",
+        "bikes"
+      ],
+      "gallery": true
+    },
+    {
+      "id": "23",
+      "full": "assets/img/full/lee-23.jpg",
+      "thumb": "assets/img/lee-23.jpg",
+      "w": 1100,
+      "h": 648,
+      "title": "Yellow Commodore, side on",
+      "alt": "Side of a yellow Holden Commodore with polished wheels",
+      "tag": "Street cars",
+      "cats": [
+        "streetcars"
+      ],
+      "gallery": true,
+      "tall": "assets/img/tall/lee-23.jpg",
+      "shadeCorner": true
+    },
+    {
+      "id": "15",
+      "full": "assets/img/full/lee-15.jpg",
+      "thumb": "assets/img/lee-15.jpg",
+      "w": 825,
+      "h": 1100,
+      "title": "Burnout on the truck",
+      "alt": "Rider doing a burnout on the tray of a truck with friends holding the bike, black and white",
+      "tag": "Burnouts",
+      "cats": [
+        "burnouts",
+        "bikes"
+      ],
+      "gallery": true
+    }
+  ],
+  "videos": [
+    {
+      "id": "halloween-night-ride",
+      "src": "assets/video/halloween-night-ride.mp4",
+      "preview": "assets/video/preview/halloween-night-ride.mp4",
+      "poster": "assets/img/poster-halloween-night-ride.jpg",
+      "title": "Halloween night ride",
+      "tag": "Lowriders and bikes",
+      "tags": [
+        "Lowriders and bikes",
+        "With @badgalmoto"
+      ],
+      "alt": "Lowrider and bikes riding under a green-lit overpass at night"
+    },
+    {
+      "id": "sunset-burnout",
+      "src": "assets/video/sunset-burnout.mp4",
+      "preview": "assets/video/preview/sunset-burnout.mp4",
+      "poster": "assets/img/poster-sunset-burnout.jpg",
+      "title": "Sunset burnout",
+      "tag": "Harley",
+      "tags": [
+        "Harley",
+        "Shot from the car"
+      ],
+      "alt": "Harley doing a burnout on the road at sunset"
+    },
+    {
+      "id": "vrod-burnout",
+      "src": "assets/video/vrod-burnout.mp4",
+      "preview": "assets/video/preview/vrod-burnout.mp4",
+      "poster": "assets/img/poster-vrod-burnout.jpg",
+      "title": "Testing the new paint",
+      "tag": "V-Rod burnout",
+      "tags": [
+        "V-Rod",
+        "Walkaround and burnout"
+      ],
+      "alt": "Rider doing a burnout on a red V-Rod in a suburban street"
+    },
+    {
+      "id": "harley-walkaround",
+      "src": "assets/video/harley-walkaround.mp4",
+      "preview": "assets/video/preview/harley-walkaround.mp4",
+      "poster": "assets/img/poster-harley-walkaround.jpg",
+      "title": "Harley walkaround",
+      "tag": "The Bluestone Manor",
+      "tags": [
+        "Harley",
+        "The Bluestone Manor"
+      ],
+      "alt": "Black and chrome Harley parked in front of a bluestone building"
+    },
+    {
+      "id": "blue-smoke",
+      "src": "assets/video/blue-smoke.mp4",
+      "preview": "assets/video/preview/blue-smoke.mp4",
+      "poster": "assets/img/poster-blue-smoke.jpg",
+      "title": "Blue smoke",
+      "tag": "V-Rod burnout",
+      "tags": [
+        "V-Rod",
+        "Burnout"
+      ],
+      "alt": "Bike burnout throwing a cloud of blue smoke"
+    }
+  ],
+  "hero": {
+    "plate": "Shot by Lee’s",
+    "line1": "Lowriders, bikes",
+    "line2": "and *burnouts*",
+    "buttons": [
+      {
+        "label": "See the photos",
+        "href": "photos.html",
+        "solid": true
+      },
+      {
+        "label": "Book a shoot",
+        "href": "contact.html",
+        "solid": false
+      }
+    ],
+    "clip": {
+      "src": "assets/video/hero-halloween.mp4",
+      "poster": "assets/img/hero-video-poster.jpg"
+    },
+    "slides": [
+      "20",
+      "clip",
+      "08",
+      "24",
+      "06",
+      "27",
+      "03",
+      "17",
+      "01",
+      "13",
+      "28",
+      "02",
+      "16",
+      "21",
+      "04",
+      "19",
+      "05",
+      "26",
+      "11",
+      "25",
+      "14",
+      "09",
+      "15",
+      "18",
+      "07",
+      "23",
+      "10",
+      "22"
+    ]
+  },
+  "home": {
+    "seoTitle": "Lee’s Photography · Lowriders, bikes and street cars",
+    "seoDescription": "Lee’s Photography. Lowriders, Harleys, street cars, cruises and burnouts, shot by Lee in Melbourne.",
+    "statement": {
+      "label": "01 · Who’s behind it",
+      "heading": "I shoot lowriders, Harleys and street cars around *Melbourne*.",
+      "lead": "It’s just me, Lee. You’ll find me at cruises, meets and shows, and I do one on one shoots for owners who want their car or bike photographed properly. Photos mostly, short videos as well.",
+      "linkLabel": "More about me"
+    },
+    "work": {
+      "label": "02 · Selected work",
+      "heading": "Recent shoots",
+      "linkLabel": "All photos",
+      "features": [
+        {
+          "photo": "27",
+          "tag": "Lowriders",
+          "title": "Front end up at sunset",
+          "text": "Lowriders hopping, three-wheeling and parked up.",
+          "linkLabel": "More lowriders",
+          "category": "lowriders"
+        },
+        {
+          "photo": "24",
+          "tag": "Burnouts",
+          "title": "Blue smoke",
+          "text": "Bike and car burnouts, shot up close.",
+          "linkLabel": "More burnouts",
+          "category": "burnouts"
+        },
+        {
+          "photo": "20",
+          "tag": "Night shoots",
+          "title": "Halloween at Docklands",
+          "text": "A night shoot with the crew in masks.",
+          "linkLabel": "More night shoots",
+          "category": "night"
+        },
+        {
+          "photo": "17",
+          "tag": "Cruises",
+          "title": "Cruise through Bright",
+          "text": "Out on the road with the cruise.",
+          "linkLabel": "More from the cruises",
+          "category": "cruises"
+        }
+      ]
+    },
+    "marquee": [
+      "Lowriders",
+      "Harleys",
+      "Street cars",
+      "Burnouts",
+      "Cruises",
+      "Night shoots"
+    ],
+    "videos": {
+      "label": "03 · Videos",
+      "heading": "Short videos",
+      "linkLabel": "All videos"
+    },
+    "services": {
+      "label": "04 · Services",
+      "heading": "What I shoot",
+      "cards": [
+        {
+          "image": "assets/img/full/lee-04.jpg",
+          "alt": "Green convertible lowrider on three wheels on a beach road",
+          "title": "Lowriders",
+          "text": "Parked up, rolling or on three wheels.",
+          "service": "cars",
+          "category": "lowriders"
+        },
+        {
+          "image": "assets/img/full/lee-03.jpg",
+          "alt": "Rider on a black Harley passing a row of palm trees",
+          "title": "Bikes",
+          "text": "Harleys and customs, parked or on the move.",
+          "service": "bikes",
+          "category": "bikes"
+        },
+        {
+          "image": "assets/img/card-cruise.jpg",
+          "alt": "Two men in a convertible lowrider on a cruise, one throwing a peace sign",
+          "title": "Cruises and meets",
+          "text": "Out with the group for the day.",
+          "service": "events",
+          "category": "cruises"
+        },
+        {
+          "image": "assets/img/card-streetcar.jpg",
+          "alt": "Yellow Holden Commodore on a rooftop car park",
+          "title": "Street cars",
+          "text": "Static shoots and rolling shots.",
+          "service": "cars",
+          "category": "streetcars"
+        },
+        {
+          "image": "assets/img/full/lee-02.jpg",
+          "alt": "Black Harley doing a burnout while two people film on their phones",
+          "title": "Shows and burnouts",
+          "text": "Show days, burnouts and the crowd around them.",
+          "service": "events",
+          "category": "burnouts"
+        }
+      ]
+    },
+    "reviews": {
+      "label": "05 · Kind words",
+      "items": []
+    },
+    "cta": {
+      "heading": "Got a car or bike to *shoot?*",
+      "button": "Book a shoot"
+    }
+  },
+  "photosPage": {
+    "seoTitle": "Photos · Lee’s Photography",
+    "seoDescription": "Photos by Lee. Lowriders, Harleys, street cars, burnouts, cruises and night shoots around Melbourne and Victoria.",
+    "label": "The photos",
+    "heading": "Photos",
+    "lead": "Lowriders, bikes, street cars, burnouts, cruises and night shoots. Pick a category, or open any photo to see it big.",
+    "cta": {
+      "heading": "Want yours *shot?*",
+      "button": "Book a shoot"
+    }
+  },
+  "videosPage": {
+    "seoTitle": "Videos · Lee’s Photography",
+    "seoDescription": "Short videos by Lee. Burnouts, night rides and bike walkarounds from around Melbourne.",
+    "label": "The videos",
+    "heading": "Videos",
+    "lead": "Short videos from shoots, cruises and burnouts. Tap one to watch it with sound.",
+    "cta": {
+      "heading": "Want a video of *yours?*",
+      "button": "Book a shoot"
+    }
+  },
+  "servicesPage": {
+    "seoTitle": "Services · Lee’s Photography",
+    "seoDescription": "What Lee shoots: cars and lowriders, bikes, cruises, meets and shows, and short videos. No price list. Ask for a quote.",
+    "label": "What I do",
+    "heading": "Services",
+    "lead": "No packages and no price list. This is what I shoot. Tell me what you have in mind and I’ll give you a quote.",
+    "quoteButton": "Get a quote",
+    "blocks": [
+      {
+        "id": "cars",
+        "title": "Cars and lowriders",
+        "text": "Lowriders, street cars and anything else you’ve built.",
+        "items": [
+          "Static shoots at a spot that suits the car",
+          "Rolling shots on the road",
+          "Hopping and three-wheel shots for lowriders",
+          "Detail shots of the paint, wheels, engine and interior",
+          "Sunset and night shoots",
+          "Edited photos, ready to post"
+        ]
+      },
+      {
+        "id": "bikes",
+        "title": "Bikes",
+        "text": "Harleys, baggers and customs.",
+        "items": [
+          "Static shoots",
+          "Rolling shots",
+          "Burnout shots",
+          "Detail shots of the paint and chrome",
+          "Sunset and night shoots",
+          "Edited photos, ready to post"
+        ]
+      },
+      {
+        "id": "events",
+        "title": "Cruises, meets and shows",
+        "text": "For clubs, crews and organisers.",
+        "items": [
+          "Photos across the day, from the meet up to the last stop",
+          "Rolling shots from the road during the run",
+          "Show days and burnouts",
+          "Group shots, plus single shots of cars and bikes",
+          "A set of photos for your club or event page"
+        ]
+      },
+      {
+        "id": "videos",
+        "title": "Short videos",
+        "text": "Vertical videos made for Instagram.",
+        "items": [
+          "Walkarounds of a car or bike",
+          "Burnout and rolling clips",
+          "Short edits from a cruise or meet"
+        ]
+      }
+    ],
+    "stepsLabel": "The process",
+    "stepsHeading": "How it works",
+    "steps": [
+      {
+        "title": "Message me",
+        "text": "Tell me what you want shot, where you are and when."
+      },
+      {
+        "title": "Sort the plan",
+        "text": "I’ll help you pick a spot and a time. Early or late in the day usually gives the best light."
+      },
+      {
+        "title": "Shoot",
+        "text": "I turn up and shoot. For cruises and shows I’m out with the group for the day."
+      },
+      {
+        "title": "Photos",
+        "text": "You get the edited photos, ready to post."
+      }
+    ],
+    "faqLabel": "Questions",
+    "faqHeading": "Before you ask",
+    "faq": [
+      {
+        "q": "Why aren’t there any prices?",
+        "a": "Every shoot is different. One bike in a car park is not the same job as a full cruise day. Tell me what you want and I’ll give you a straight quote."
+      },
+      {
+        "q": "Who’s shooting?",
+        "a": "Just me, Lee."
+      },
+      {
+        "q": "Do you travel?",
+        "a": "Yes. I’m based in Melbourne and I get out to regional Victoria for cruises and shows. For anything further, just ask."
+      },
+      {
+        "q": "Can you shoot a club cruise or show?",
+        "a": "Yes. Message me the date and where it’s running."
+      },
+      {
+        "q": "How do I book?",
+        "a": "Message me on Instagram or use the form on the contact page. Tell me what you want shot, where and when."
+      }
+    ],
+    "cta": {
+      "heading": "Tell me what you want *shot*",
+      "button": "Get a quote"
+    }
+  },
+  "aboutPage": {
+    "seoTitle": "About · Lee’s Photography",
+    "seoDescription": "About Lee, the person behind Lee’s Photography. Lowriders, Harleys and street cars around Melbourne and Victoria.",
+    "label": "About Lee",
+    "heading": "Behind the lens",
+    "portrait": {
+      "image": "assets/img/lee-12.jpg",
+      "alt": "Two men at a car show, one wearing a Lee’s Photography hoodie",
+      "credit": "Photo by JBP Media"
+    },
+    "storyHeading": "Lee’s Photography is one person. Me.",
+    "lead": "I’m Lee. I shoot lowriders, Harleys and street cars, mostly around Melbourne and out in regional Victoria.",
+    "body": "Most of these photos come from cruises, meets, shows and burnouts. I also do one on one shoots for owners who want their car or bike photographed properly. My photos go out with the Shot by Lee’s mark on them.",
+    "linkLabel": "Book a shoot",
+    "trio": [
+      "07",
+      "22",
+      "15"
+    ],
+    "chipsLabel": "What I shoot",
+    "chips": [
+      "Lowriders",
+      "Harleys",
+      "Street cars",
+      "Cruises and meets",
+      "Shows",
+      "Burnouts",
+      "Night shoots"
+    ],
+    "cta": {
+      "heading": "Got a car or bike to *shoot?*",
+      "button": "Book a shoot"
+    }
+  },
+  "contactPage": {
+    "seoTitle": "Contact · Lee’s Photography",
+    "seoDescription": "Book a shoot with Lee’s Photography. Cars, lowriders, bikes, cruises, meets and shows around Melbourne and Victoria.",
+    "label": "Contact",
+    "heading": "Book a shoot",
+    "lead": "Tell me what you want shot, where you are and when. A car, a bike, a cruise, a show. I answer every message myself.",
+    "options": [
+      "Car or lowrider shoot",
+      "Bike shoot",
+      "Cruise or meet",
+      "Show or event",
+      "Short video",
+      "Something else"
+    ],
+    "messagePlaceholder": "What you want shot, where, and anything else that helps.",
+    "submitLabel": "Send enquiry",
+    "note": "The quickest way to reach me is a message on Instagram.",
+    "basedLabel": "Based",
+    "based": "Melbourne, Victoria",
+    "shootLabel": "What I shoot",
+    "shoot": "Cars, bikes, cruises, meets and shows"
+  }
+}

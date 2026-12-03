@@ -173,7 +173,8 @@
      The clip slide is in the HTML. Photo slides are empty <div data-img="..."> placeholders:
      their pictures are built just before they are needed and removed again once they have
      faded out, so the page never holds more than three hero pictures at a time.
-     - The show opens on the photo marked data-open, then the clip, then the rest in page order.
+     - The slides play in the order they appear in the page. The page generator (lib/render.mjs)
+       writes them in the order chosen in the admin, so the first one is the opening slide.
      - On tall (phone) screens landscape photos use their vertical cut (data-img-tall),
        so every slide fills the screen.
      The show waits for the preloader, pauses when the hero is off screen or the tab is hidden,
@@ -223,12 +224,8 @@
       slides.forEach(function (s) { s.classList.toggle("is-active", s === slide); });
     };
 
-    /* the running order for this screen */
+    /* the running order is the page order */
     var order = slides.slice();
-    var opener = hero.querySelector(".hero-slide[data-open]");
-    if (opener) {
-      order = [opener].concat(slides.filter(function (s) { return s !== opener; }));
-    }
 
     if (doc.classList.contains("no-motion")) {
       /* reduced motion: one still photo, no clip, no show */

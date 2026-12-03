@@ -5,11 +5,14 @@
   "type": "module",
   "description": "Lee's Photography: static site generated from content, with an admin to edit it.",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "dev": "node scripts/dev.mjs"
+    "admin": "node scripts/dev.mjs --open",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0"
   },
-  "engines": { "node": "24.x" }
+  "engines": {
+    "node": "24.x"
+  }
 }

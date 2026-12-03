@@ -12,7 +12,7 @@
 // Everything except `session` and `login` needs a signed-in session, and anything that changes state must come
 // from this site's own admin page.
 import { checkPassword, clearSessionCookie, isSignedIn, newSessionCookie, passwordConfigured, sameOrigin } from "../lib/auth.mjs";
-import { latestVersion, listVersions, loadVersion, pruneVersions, saveVersion, seedContent, storageMode } from "../lib/store.mjs";
+import { contentVersion, latestVersion, listVersions, loadVersion, pruneVersions, saveVersion, seedContent, seedModifiedAt, storageMode, versionTime } from "../lib/store.mjs";
 import { validateContent } from "../lib/validate.mjs";
 
 const UPLOAD_TYPES = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/webm", "video/quicktime"];
@@ -49,6 +49,14 @@ export default async function handler(req, res) {
     if (!isSignedIn(req)) return res.status(401).json({ error: "Sign in first" });
 
     if (action === "content" && req.method === "GET") {
+      if (setup.storage === "local") {
+        // On your own computer the published content is content/site.json. A locally saved draft is offered only if it is newer than that file.
+        const seed = seedContent();
+        const live = contentVersion(seed);
+        const draft = await latestVersion();
+        const useDraft = draft && !draft.published && versionTime(draft.id) > seedModifiedAt();
+        return res.status(200).json({ id: useDraft ? draft.id : live, isDraft: Boolean(useDraft), publishedId: live, content: useDraft ? draft.content : seed });
+      }
       const latest = setup.storage === "none" ? null : await latestVersion();
       const published = setup.storage === "none" ? null : await latestVersion({ publishedOnly: true });
       return res.status(200).json({
@@ -64,6 +72,14 @@ export default async function handler(req, res) {
       const { content, publish } = req.body || {};
       const problem = validateContent(content);
       if (problem) return res.status(400).json({ error: problem });
+      if (publish && setup.storage === "local") {
+        // running on your own computer: publish by writing the repo and pushing it
+        const { publishToRepo } = await import("../lib/local-publish.mjs");
+        const out = await publishToRepo(content);
+        await saveVersion(out.content, { publish: true });
+        pruneVersions().catch(() => {});
+        return res.status(200).json({ id: out.version, published: true, rebuild: out.pushed ? "pushed" : "not-pushed", message: out.message, content: out.content });
+      }
       const id = await saveVersion(content, { publish: Boolean(publish) });
       let rebuild = "not-needed";
       if (publish) {
@@ -73,7 +89,7 @@ export default async function handler(req, res) {
             rebuild = r.ok ? "started" : "failed";
           } catch { rebuild = "failed"; }
         } else {
-          rebuild = setup.storage === "local" ? "local" : "not-configured";
+          rebuild = "not-configured";
         }
         pruneVersions().catch(() => {});
       }

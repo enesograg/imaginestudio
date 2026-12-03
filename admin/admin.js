@@ -297,7 +297,7 @@ const head3 = [{ k: "label", t: "text", l: "Small label" }, { k: "heading", t: "
 
 function overviewScreen(panel) {
   const s = state.setup;
-  const versionText = (id) => { if (id === "seed") return "the original content"; const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/.exec(id); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5])).toLocaleString() : id; };
+  const versionText = (id) => { if (!id) return "unknown (could not reach the live site)"; if (id === "seed" || id.startsWith("c-")) return id === state.publishedId ? "what you last published" : "an earlier publish"; const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/.exec(id); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5])).toLocaleString() : id; };
   const table = h("table", { class: "history" });
   const history = card("Earlier versions", "Every save is kept. Load one to bring its content back into the editor, then publish it if you want it live.", table);
   panel.append(
@@ -598,11 +598,12 @@ function draw() {
 
 /* ------------------------------------------------------------------ save, preview, publish */
 async function save(publish) {
-  const { id, rebuild } = await api("save", { method: "POST", body: { content: state.content, publish } });
-  state.id = id;
+  const saved = await api("save", { method: "POST", body: { content: state.content, publish } });
+  if (saved.content) { state.content = saved.content; draw(); } // publishing can move uploads to their permanent place
+  state.id = saved.id;
   state.baseline = JSON.stringify(state.content);
-  if (publish) state.publishedId = id;
-  return { id, rebuild };
+  if (publish) state.publishedId = saved.id;
+  return saved;
 }
 
 $("#preview").addEventListener("click", (e) => busy(e.currentTarget, async () => {
@@ -619,7 +620,8 @@ let pollTimer;
 $("#publish").addEventListener("click", (e) => busy(e.currentTarget, async () => {
   if (!canSave()) return toast("Saving is not set up yet", true);
   if (!confirm("Publish these changes to the live site?")) return;
-  const { id, rebuild } = await save(true);
+  const { id, rebuild, message } = await save(true);
+  if (rebuild === "not-pushed") { setStatus("Saved on this computer, not live yet", "dirty"); return toast(message, true); }
   if (rebuild === "not-configured") { setStatus("Saved, but the live site cannot rebuild itself yet", "dirty"); return toast("Saved. The site will show it at its next rebuild: publishing is not fully set up.", true); }
   if (rebuild === "failed") { setStatus("Saved, but the rebuild did not start", "dirty"); return toast("Saved, but the rebuild did not start. Try Publish again.", true); }
   setStatus("Publishing… the live site updates in about a minute", "busy");
@@ -631,16 +633,11 @@ $("#publish").addEventListener("click", (e) => busy(e.currentTarget, async () =>
       if (version === id) { clearInterval(pollTimer); state.liveVersion = id; setStatus("Live", "live"); toast("Your changes are live"); if (state.section === "overview") draw(); }
       else if (Date.now() - started > 6 * 60 * 1000) { clearInterval(pollTimer); setStatus("Still publishing. Check the site in a few minutes.", "busy"); }
     } catch { /* try again on the next tick */ }
-  }, rebuild === "local" ? 600 : 5000);
+  }, 5000);
 }));
 
 /* ------------------------------------------------------------------ start */
-const SETUP_STEPS = `<ol>
-  <li><b>Storage:</b> in Vercel, open the project, then Storage, create a Blob store and connect it to this project.</li>
-  <li><b>Password:</b> Settings, Environment Variables, add <code>ADMIN_PASSWORD</code> (ten characters or more).</li>
-  <li><b>Publishing:</b> Settings, Git, Deploy Hooks, create one for the <code>main</code> branch and add its address as <code>DEPLOY_HOOK_URL</code>.</li>
-  <li>Redeploy the project so the new settings take effect.</li>
-</ol>`;
+const SETUP_STEPS = ` This admin is normally used on your own computer: open the project folder and double-click <code>open-admin.bat</code>. Switching it on online needs storage and a password on the host (see the README).`;
 
 async function start() {
   const session = await api("session");
@@ -649,7 +646,7 @@ async function start() {
     $("#app").hidden = true; $("#login").hidden = false;
     const note = $("#login-setup");
     note.hidden = session.setup.password;
-    if (!session.setup.password) note.innerHTML = "The admin is installed but not switched on yet. One-time setup:" + SETUP_STEPS;
+    if (!session.setup.password) note.innerHTML = "The online admin is not switched on." + SETUP_STEPS;
     $("#password").focus();
     return;
   }
@@ -660,8 +657,9 @@ async function start() {
   $("#login").hidden = true; $("#app").hidden = false;
   $("#side-brand").textContent = state.content.site.logoMain || "Admin";
   const banner = $("#banner");
-  if (session.setup.storage === "none") { banner.hidden = false; banner.innerHTML = "<b>Look, but nothing can be saved yet.</b> Storage is not connected, so changes made here cannot be kept. One-time setup:" + SETUP_STEPS; }
-  else if (!session.setup.publish) { banner.hidden = false; banner.innerHTML = "<b>Saving and preview work, but publishing is not set up.</b> Add a deploy hook (step 3):" + SETUP_STEPS; }
+  if (session.setup.storage === "none") { banner.hidden = false; banner.innerHTML = "<b>Look, but nothing can be saved here.</b>" + SETUP_STEPS; }
+  else if (session.setup.storage === "local") { banner.hidden = false; banner.innerHTML = "<b>You are editing on this computer.</b> Preview shows your changes here. Publish saves them into the project and pushes it to GitHub, and the live site updates about a minute later."; }
+  else if (!session.setup.publish) { banner.hidden = false; banner.innerHTML = "<b>Saving and preview work, but publishing is not set up.</b> Add a deploy hook on the host (see the README)."; }
   $("#preview").disabled = $("#publish").disabled = !canSave();
   changed();
   draw();

@@ -1,22 +1,24 @@
-// Local stand-in for the hosted site, for working on the pages and the admin without touching the live one.
-//   npm run dev        then open http://localhost:4173  and  http://localhost:4173/admin
-// Saved content and uploads go into ./.local-store (git-ignored). Pages are rendered on each request from the
-// newest locally published version, so "Publish" shows up at once. The admin password here is "local-dev-password"
-// unless ADMIN_PASSWORD is set.
+// The site and its admin, running on your own computer.
+//   npm run admin      starts it and opens the admin in your browser
+//   npm run dev        starts it without opening anything: http://localhost:4173 and http://localhost:4173/admin
+// Pages are rendered on each request from content/site.json. Drafts and files you upload wait in ./.local-store
+// (git-ignored) until you press Publish, which writes them into the project and pushes it (lib/local-publish.mjs).
+// It only answers on this computer (127.0.0.1), so there is no sign-in step here: whoever can open it is at the keyboard.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { exec } from "node:child_process";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 process.env.LOCAL_STORE ||= path.join(ROOT, ".local-store");
-process.env.ADMIN_PASSWORD ||= "local-dev-password";
+process.env.ADMIN_PASSWORD ||= "local-" + Math.random().toString(36).slice(2) + Date.now().toString(36); // never typed: the session is issued automatically below
 delete process.env.BLOB_READ_WRITE_TOKEN; // never write to the live store from here
 const PORT = Number(process.env.PORT || 4173);
 
 const { PAGES, renderPage } = await import("../lib/render.mjs");
-const { publishedContent } = await import("../lib/store.mjs");
-const { isSignedIn } = await import("../lib/auth.mjs");
+const { publishedContent, seedContent } = await import("../lib/store.mjs");
+const { isSignedIn, newSessionCookie } = await import("../lib/auth.mjs");
 const admin = (await import("../api/admin.js")).default;
 const preview = (await import("../api/preview.js")).default;
 
@@ -60,6 +62,13 @@ http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://localhost");
     const p = decodeURIComponent(url.pathname);
 
+    // sign this browser in automatically: the server is only reachable from this computer
+    if ((p.startsWith("/api/") || p.startsWith("/admin")) && !isSignedIn(req)) {
+      const cookie = newSessionCookie(false);
+      res.setHeader("Set-Cookie", cookie);
+      req.headers.cookie = [req.headers.cookie, cookie.split(";")[0]].filter(Boolean).join("; ");
+    }
+
     // local uploads (the hosted site uploads straight to Blob storage instead)
     if (p === "/api/admin/upload-local" && req.method === "PUT") {
       if (!isSignedIn(req)) { res.writeHead(401); return res.end(); }
@@ -81,10 +90,16 @@ http.createServer(async (req, res) => {
     }
     if (p === "/api/preview") { await vercelise(req, res, url); return preview(req, res); }
 
+    // which version the LIVE site is showing, so the admin can tell when a publish has landed
     if (p === "/version.json") {
-      const { id } = await publishedContent();
+      let version = null;
+      try {
+        const live = String(seedContent().site.url || "").replace(/\/+$/, "");
+        if (process.env.LOCAL_PUBLISH_GIT !== "off" && /^https:/.test(live)) version = (await (await fetch(live + "/version.json?t=" + Date.now(), { cache: "no-store" })).json()).version;
+        else version = (await publishedContent()).id;
+      } catch { /* offline, or the live site is mid-deploy */ }
       res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
-      return res.end(JSON.stringify({ version: id }));
+      return res.end(JSON.stringify({ version }));
     }
     const pageKey = p === "/" ? "index" : Object.keys(PAGES).find((k) => p === "/" + PAGES[k]);
     if (pageKey) {
@@ -102,4 +117,13 @@ http.createServer(async (req, res) => {
     if (!res.headersSent) res.writeHead(500);
     res.end("Server error");
   }
-}).listen(PORT, () => console.log(`Site: http://localhost:${PORT}   Admin: http://localhost:${PORT}/admin   (password: ${process.env.ADMIN_PASSWORD})`));
+}).listen(PORT, "127.0.0.1", () => {
+  const adminUrl = `http://localhost:${PORT}/admin/`;
+  console.log(`Site:  http://localhost:${PORT}
+Admin: ${adminUrl}
+Leave this window open while you work. Close it, or press Ctrl+C, to stop.`);
+  if (process.argv.includes("--open")) {
+    const opener = process.platform === "win32" ? `start "" "${adminUrl}"` : process.platform === "darwin" ? `open "${adminUrl}"` : `xdg-open "${adminUrl}"`;
+    exec(opener, () => {});
+  }
+});

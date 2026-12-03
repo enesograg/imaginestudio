@@ -1,12 +1,17 @@
 # Running the site from the admin
 
-Everything visitors see can be changed at **www.leesphotography.com.au/admin**. No code. Sign in with the admin password.
+Everything visitors see can be changed from the admin. No code.
 
-## The three buttons that matter
+## Opening it
+
+In the project folder, double-click **open-admin.bat**. A black window appears and the admin opens in your browser. Leave the black window open while you work, and close it when you are done.
+
+There is no password: the admin only works on the computer it is running on.
+
+## The two buttons that matter
 
 - **Preview** saves what you have as a draft and opens it as real pages in a new tab. The live site is not touched. Use it as often as you like.
 - **Publish** puts your changes on the live site. It takes about a minute. The dot at the top turns green and says "Live" when it is done.
-- **Sign out** is at the bottom of the menu.
 
 If you close the page with changes you have not saved, the browser warns you first.
 
@@ -82,6 +87,6 @@ The enquiry form works in three ways, depending on what you have filled in:
 ## If something goes wrong
 
 - **A change looks wrong on the live site.** Overview, find the version from before, **Load**, then **Publish**.
-- **"Saving is not set up yet"** means the storage step of the one-time setup has not been done. See the README.
+- **"Saved, but it could not be pushed"** means the computer could not reach GitHub. Check the internet connection and press Publish again.
 - **Published, but the site has not changed after a few minutes.** Hard refresh the page first (Ctrl+Shift+R). If it is still old, publish again.
-- **Forgotten password.** It is set in the hosting settings, not in the admin. See the README.
+- **The admin will not open.** Make sure the black window from open-admin.bat is still open. If it closed, double-click the file again.

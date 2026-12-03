@@ -2,51 +2,46 @@
 
 Portfolio site for Lee, a one-person photographer who shoots lowriders, Harleys, street cars and the cruises, meets, shows and burnouts around them.
 
-Live at **www.leesphotography.com.au**, hosted on Vercel. The site has an admin at **/admin** where the words, photos, videos, order and colours can be changed without touching code. See [ADMIN-GUIDE.md](ADMIN-GUIDE.md) for how to use it.
+Live at **www.leesphotography.com.au**, hosted on Vercel, which rebuilds the site whenever `main` is pushed.
+
+The site has an admin for changing the words, photos, videos, order and colours without touching code. It runs on your own computer: **double-click `open-admin.bat`** in this folder (or run `npm run admin`). See [ADMIN-GUIDE.md](ADMIN-GUIDE.md) for how to use it. Nothing needs setting up on the hosting account.
 
 The earlier site this one was converted from (a different person and brand) is kept on the `eddie` branch.
 
 ## How it fits together
 
-The whole site is one content object. Six pages are generated from it.
+The whole site is one content file. Six pages are generated from it.
 
 | Piece | Where | What it does |
 |---|---|---|
-| Seed content | `content/site.json` | Every word, photo, video and setting, as it stood when the admin was added. Used until something is published from the admin. |
+| Content | `content/site.json` | Every word, photo, video and setting. This file is what the live site shows. |
 | Page generator | `lib/render.mjs` | Turns content into the six pages. Escapes everything it prints. |
-| Build | `scripts/build.mjs` | Runs on every Vercel deploy. Reads the newest published content and writes the pages into `dist/`. |
-| Admin screens | `admin/` | Plain HTML, CSS and JavaScript. Edits the content object in the browser. |
-| Admin server | `api/admin.js`, `api/preview.js` | Sign-in, save, publish, history, upload tokens, and the preview pages. |
-| Storage | `lib/store.mjs` | Saved versions and uploaded media live in Vercel Blob. Every save is a new file, so nothing is overwritten and the list is the history. |
-| Sign-in | `lib/auth.mjs` | One password and a signed cookie. |
+| Build | `scripts/build.mjs` | Runs on every Vercel deploy and writes the pages into `dist/`. |
+| Admin screens | `admin/` | Plain HTML, CSS and JavaScript. Edits the content in the browser. |
+| Admin server | `scripts/dev.mjs`, `api/admin.js`, `api/preview.js` | Serves the site and admin on this computer: save drafts, preview, publish, history. |
+| Publishing | `lib/local-publish.mjs` | Writes `content/site.json`, moves new uploads into `assets/uploads/`, commits those two paths and pushes to `main`. |
+| Drafts | `.local-store/` (git-ignored) | Saved drafts, and files uploaded but not yet published. |
 | Styles and behaviour | `css/style.css`, `js/main.js` | Unchanged by the admin, apart from the colours it can override. |
 
-Publishing saves the content, then calls a Vercel deploy hook. Vercel rebuilds the static pages from the new content, which takes about a minute. Visitors only ever get static files, so the public site does not depend on the admin or on storage being up.
+Pressing **Publish** in the admin is a git commit and push of the content, made for you. Vercel then rebuilds, which takes about a minute, and the admin shows "Live" when the live site reports the new version. Visitors only ever get static files.
 
-**Once something has been published from the admin, that published content is what the site shows.** Editing `content/site.json` in the repo no longer changes the live site; make content changes in the admin. Code changes (layout, styles, new fields) still go through git as usual.
+Because publishing is a push, the computer running the admin needs git set up with permission to push to this repository, which it already has if you can push code from it.
 
-## One-time setup on Vercel
-
-The admin is installed but stays switched off until these exist. Until then the site builds from `content/site.json` exactly as before, and `/admin` explains what is missing.
-
-1. **Storage.** Project, Storage, create a Blob store and connect it to this project. This adds `BLOB_READ_WRITE_TOKEN`.
-2. **Password.** Settings, Environment Variables, add `ADMIN_PASSWORD` (ten characters or more).
-3. **Publishing.** Settings, Git, Deploy Hooks, create a hook for the `main` branch and add its address as `DEPLOY_HOOK_URL`.
-4. Redeploy so the new settings take effect.
-
-To change the password later, change `ADMIN_PASSWORD` and redeploy. That also signs everyone out.
-
-## Working on it locally
+## Working on it
 
 ```
-npm install
-npm run dev        # site at http://localhost:4173, admin at http://localhost:4173/admin
-npm run build      # writes dist/ from content/site.json
+npm run admin      # start the site and admin on this computer and open the admin
+npm run dev        # the same, without opening a browser: http://localhost:4173 and /admin
+npm run build      # write dist/ from content/site.json
 ```
 
-`npm run dev` keeps saved content and uploads in `.local-store/` and never touches the live storage. Its admin password is `local-dev-password`.
+The local server only answers on this computer, so there is no sign-in step. Set `LOCAL_PUBLISH_GIT=off` to make Publish stop after writing the files, if you want to commit by hand.
 
 To make a new thing editable: add it to `content/site.json`, print it in `lib/render.mjs`, and add one line for it to the `SECTIONS` list in `admin/admin.js`.
+
+### Running the admin online (optional, not set up)
+
+The same admin can run on the live site at `/admin`, so it could be used from a phone or by someone without this folder. That needs three things on the Vercel project: a Blob store connected to it, an `ADMIN_PASSWORD` environment variable (ten characters or more), and a deploy hook for `main` saved as `DEPLOY_HOOK_URL`. Until those exist the live site does not ship the admin screens at all. That path keeps content in Blob storage (`lib/store.mjs`) and has not been tested against real storage.
 
 ## Copy rules
 
@@ -60,7 +55,7 @@ These were set by the person who commissioned the site. The admin does not enfor
 
 ## Check these with Lee
 
-Everything below was worked out from the photos and videos themselves, not confirmed by Lee. All of it can now be changed in the admin.
+Everything below was worked out from the photos and videos themselves, not confirmed by Lee. All of it can be changed in the admin.
 
 1. **Instagram handle.** `@leesphotography1` comes from a credit in one of the video file names.
 2. **Location.** "Melbourne" and "around Victoria" come from landmarks and signs in the photos.
@@ -78,7 +73,7 @@ Originals go in `incoming/` (git-ignored, never published). The photos and video
 - `assets/img/lee-NN.jpg` gallery size, `assets/img/full/lee-NN.jpg` viewer size, `assets/img/tall/lee-NN.jpg` vertical cuts of the landscape photos for the phone hero.
 - `assets/video/*.mp4` full videos, `assets/video/preview/*.mp4` short muted loops for the autoplaying tiles, `assets/video/hero-halloween.mp4` the hero clip.
 
-Anything uploaded through the admin goes to Blob storage instead, and the content refers to it by its full address. The admin resizes photos in the browser (viewer size, gallery size, and a vertical cut for landscape photos). Videos are uploaded as they are and also serve as their own preview loop, so keep them short.
+Anything added through the admin lands in `assets/uploads/` when you publish. The admin resizes photos in the browser (viewer size, gallery size, and a vertical cut for landscape photos). Videos are stored as they are and also serve as their own preview loop, so keep them short. GitHub refuses files of 100 MB and over.
 
 ## Design notes
 
@@ -89,6 +84,6 @@ The hero plays its slides in the order set in the admin. On a wide screen a port
 ## Tech notes
 
 - GSAP + ScrollTrigger, Lenis (set `SMOOTH_SCROLL = false` in `js/main.js` to turn it off) and SplitType are vendored in `js/vendor/`. Google Fonts is the only external dependency of the public site.
-- The admin loads Vercel's upload client from esm.sh when a file is uploaded. `@vercel/blob` is the only npm dependency.
+- `@vercel/blob` is the only npm dependency, and is only used if the admin is ever run online.
 - Respects `prefers-reduced-motion` and works with JavaScript off.
 - The `example/` folder (a reference site used for inspiration early on) is git-ignored on purpose. It is someone else's copyrighted website and must not be published.

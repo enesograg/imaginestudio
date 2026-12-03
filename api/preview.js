@@ -20,6 +20,7 @@ export default async function handler(req, res) {
     const html = renderPage(content, key, {
       baseHref: "/",
       link: (k, hash = "") => `/api/preview?p=${k}${v ? "&v=" + encodeURIComponent(v) : ""}${hash}`,
+      media: (pathname) => "/api/admin/media?p=" + encodeURIComponent(pathname), // uploads not yet built into the site
     });
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html; charset=utf-8");

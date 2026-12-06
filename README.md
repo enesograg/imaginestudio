@@ -34,7 +34,7 @@ All of this is already set on the Vercel project. It is listed so it can be recr
 | Setting | Purpose |
 |---|---|
 | A Blob store connected to the project (private access) | Gives the functions and the build `BLOB_STORE_ID`. No read-write token is used. |
-| `ADMIN_PASSWORD` (Production, ten characters or more) | The admin's one password. Without it the build leaves the admin screens out entirely. |
+| `ADMIN_PASSWORD` (Production, six characters or more) | The admin's one password. Without it the build leaves the admin screens out entirely. After eight wrong tries in fifteen minutes, sign-in is refused until they age out. |
 | `DEPLOY_HOOK_URL` (Production) | A deploy hook for `main`. Publish calls it. |
 
 The store is private, so nothing in it has a public address. Content refers to an upload as `blob:media/<file>`; the build copies those files into `dist/media/`, and the admin and previews read them through `/api/admin/media`. Photos go through the admin's own server; larger files (videos) go straight from the browser to storage using a one-time address the server hands out (`mediaUploadTicket` in `lib/store.mjs`).

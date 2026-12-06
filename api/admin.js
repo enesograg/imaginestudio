@@ -16,15 +16,18 @@
 // Everything except `session` and `login` needs a signed-in session, and anything that changes state must come
 // from this site's own admin page.
 import { Readable } from "node:stream";
-import { checkPassword, clearSessionCookie, isSignedIn, newSessionCookie, passwordConfigured, sameOrigin } from "../lib/auth.mjs";
+import { PASSWORD_MIN, checkPassword, clearSessionCookie, isSignedIn, newSessionCookie, passwordConfigured, sameOrigin } from "../lib/auth.mjs";
 import {
-  contentVersion, deleteEnquiry, latestVersion, listEnquiries, listVersions, loadVersion, mediaUploadTicket, openMedia, pruneVersions,
+  contentVersion, deleteEnquiry, forgetSignInAttempt, latestVersion, listEnquiries, listVersions, loadVersion, mediaUploadTicket, noteSignInAttempt, openMedia, pruneVersions,
   saveMedia, saveVersion, seedContent, seedModifiedAt, storageMode, versionTime,
 } from "../lib/store.mjs";
 import { validateContent } from "../lib/validate.mjs";
 
 const UPLOAD_TYPES = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/webm", "video/quicktime"];
 const UPLOAD_MAX = 200 * 1024 * 1024;
+// wrong passwords: this many tries in this long, then sign-in is refused until the oldest one ages out
+const TRIES = 8;
+const TRIES_WINDOW = 15 * 60 * 1000;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Content saved before a home page section existed is given that section from the starting content, so it is not lost on the next publish. */
@@ -40,7 +43,7 @@ export default async function handler(req, res) {
   res.setHeader("X-Robots-Tag", "noindex");
   try {
     const storage = storageMode();
-    const setup = { password: passwordConfigured(), storage, publish: storage === "local" || Boolean(process.env.DEPLOY_HOOK_URL) };
+    const setup = { password: passwordConfigured(), passwordTooShort: Boolean(process.env.ADMIN_PASSWORD) && !passwordConfigured(), passwordMin: PASSWORD_MIN, storage, publish: storage === "local" || Boolean(process.env.DEPLOY_HOOK_URL) };
 
     if (action === "session" && req.method === "GET") {
       return res.status(200).json({ signedIn: isSignedIn(req), setup });
@@ -49,8 +52,15 @@ export default async function handler(req, res) {
     if (req.method !== "GET" && !sameOrigin(req)) return res.status(403).json({ error: "Request did not come from the admin page" });
 
     if (action === "login" && req.method === "POST") {
-      if (!setup.password) return res.status(503).json({ error: "No admin password has been set for this site yet" });
+      if (!setup.password) return res.status(503).json({ error: setup.passwordTooShort ? `The admin password set on the host is too short. It must be at least ${PASSWORD_MIN} characters.` : "No admin password has been set for this site yet" });
+      // every try is put on record before it is checked, so a burst of guesses cannot slip past the count
+      const attempt = storage === "none" ? null : await noteSignInAttempt(TRIES_WINDOW).catch(() => null);
+      if (attempt && attempt.count > TRIES) {
+        await forgetSignInAttempt(attempt.id).catch(() => {});
+        return res.status(429).json({ error: "Too many wrong passwords. Wait 15 minutes, then try again." });
+      }
       if (!checkPassword(req.body && req.body.password)) { await sleep(900); return res.status(401).json({ error: "Wrong password" }); }
+      if (attempt) await forgetSignInAttempt(attempt.id).catch(() => {});
       res.setHeader("Set-Cookie", newSessionCookie(isSecure(req)));
       return res.status(200).json({ ok: true });
     }

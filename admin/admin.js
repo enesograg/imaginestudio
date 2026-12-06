@@ -909,7 +909,7 @@ async function start() {
     $("#app").hidden = true; $("#login").hidden = false;
     const note = $("#login-setup");
     note.hidden = session.setup.password;
-    if (!session.setup.password) note.textContent = "The online admin is not switched on for this site.";
+    if (!session.setup.password) note.textContent = session.setup.passwordTooShort ? `The admin password set on the host is too short, so nobody can sign in. It must be at least ${session.setup.passwordMin || 6} characters. Change ADMIN_PASSWORD, then redeploy.` : "The online admin is not switched on for this site.";
     $("#password").focus();
     return;
   }

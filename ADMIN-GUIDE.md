@@ -105,6 +105,7 @@ Every save is kept. If a change looks wrong on the live site, find the version f
 ## If something goes wrong
 
 - **"Wrong password".** Passwords are case sensitive. If it is lost, whoever looks after the hosting can set a new one.
+- **"Too many wrong passwords".** After eight wrong tries the admin refuses everyone for fifteen minutes, the right password included. Wait, then try again.
 - **Published, but the site has not changed after a few minutes.** Refresh the page first. If it is still old, press Publish again.
 - **A video will not upload.** Check it is under 200 MB and that you are on a steady connection, then try again. Wi-Fi is better than mobile data for videos.
 - **A change looks wrong on the live site.** More, History, load the version from before, Publish.

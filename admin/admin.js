@@ -216,8 +216,22 @@ function openSheet(title, ...body) {
   return sheet;
 }
 const closeSheet = () => { const s = $("#sheet"); if (s.open) s.close(); };
+
+/** A picture of the part of the site a screen or card edits, so it is clear what is being changed. Tap it to see it larger. */
+let keepScreen = false; // closing a sheet normally redraws the screen behind it; looking at a picture changes nothing, so it does not
+function where(name) {
+  if (!name) return null;
+  const address = `/admin/shots/${name}.jpg`;
+  const picture = h("img", { src: address, alt: "", loading: "lazy" });
+  const button = h("button", { class: "where", type: "button", "aria-label": "Where this is on your site. Open the picture larger.", onclick: () => {
+    keepScreen = true;
+    openSheet("On your site", h("img", { class: "where-big", src: address, alt: "" }), h("p", { class: "hint" }, "This picture was taken when the site was set up, so it may not show your latest changes. Press Preview to see those."));
+  } }, picture, h("span", {}, icon("eye"), "Where this is on your site"));
+  picture.addEventListener("error", () => button.remove());
+  return button;
+}
 $("#sheet").addEventListener("click", (e) => { if (e.target === e.currentTarget) closeSheet(); }); // tap outside
-$("#sheet").addEventListener("close", () => draw());
+$("#sheet").addEventListener("close", () => { if (keepScreen) { keepScreen = false; return; } draw(); });
 
 function confirmSheet(question, yesLabel, danger) {
   return new Promise((resolve) => {
@@ -653,6 +667,7 @@ function heroScreen(view) {
   paint();
   put(view, h("h1", { class: "title" }, "Opening screen"),
     h("p", { class: "intro" }, "The first thing people see on your home page: the headline, the buttons, and the slideshow behind them."),
+    where("hero"),
     card("Headline", null, fieldsEl([
       { k: "line1", t: "accent", l: "First line" },
       { k: "line2", t: "accent", l: "Second line" },
@@ -675,21 +690,21 @@ const seo = [
 const head3 = [{ k: "label", t: "text", l: "Small label" }, { k: "heading", t: "accent", l: "Heading" }, { k: "lead", t: "area", l: "Intro" }];
 
 const SECTIONS = {
-  notice: { label: "Notice bar", icon: "notice", intro: "One line across the very top of every page. Good for news: where you'll be this weekend, or that bookings are open.", cards: [
+  notice: { label: "Notice bar", icon: "notice", shot: "notice", intro: "One line across the very top of every page. Good for news: where you'll be this weekend, or that bookings are open.", cards: [
     { at: (c) => (c.site.notice = c.site.notice || { show: false, text: "", link: "" }), fields: [
       { k: "show", t: "toggle", l: "Show the notice bar" },
       { k: "text", t: "text", l: "What it says", ph: "Shooting the Bright cruise this Saturday", wide: true },
       { k: "link", t: "select", l: "Tapping it goes to", options: () => [{ value: "", label: "Nowhere" }, ...pageOptions()] },
     ] },
   ] },
-  upcoming: { label: "Coming up", icon: "upcoming", intro: "A list on your home page of where people can find you next. It only shows when something is listed.", cards: [
+  upcoming: { label: "Coming up", icon: "upcoming", shot: "upcoming", intro: "A list on your home page of where people can find you next. It only shows when something is listed.", cards: [
     { at: (c) => c.home.upcoming, fields: [
       { k: "items", t: "items", l: "Events", title: (u) => [u.when, u.title].filter(Boolean).join(" · "), addLabel: "Add an event", make: () => ({ when: "", title: "", place: "" }),
         item: [{ k: "when", t: "text", l: "When", ph: "Sat 14 Dec" }, { k: "title", t: "text", l: "What", ph: "Bright cruise" }, { k: "place", t: "text", l: "Where", ph: "Bright, Victoria", wide: true }] },
       { k: "heading", t: "accent", l: "Heading" }, { k: "label", t: "text", l: "Small label" },
     ] },
   ] },
-  weddings: { label: "Weddings", icon: "weddings", intro: "The weddings and engagements section on your home page. Swap in your own photos and wording, or switch it off.", cards: [
+  weddings: { label: "Weddings", icon: "weddings", shot: "weddings", intro: "The weddings and engagements section on your home page. Swap in your own photos and wording, or switch it off.", cards: [
     { at: (c) => c.home.weddings, fields: [
       { k: "show", t: "toggle", l: "Show this section" },
       { k: "heading", t: "accent", l: "Heading" }, { k: "label", t: "text", l: "Small label" },
@@ -698,7 +713,7 @@ const SECTIONS = {
       { k: "button", t: "text", l: "Link to Contact", help: "Leave empty to hide it." },
     ] },
   ] },
-  reviews: { label: "Reviews", icon: "reviews", intro: "Kind words from people you've shot for, shown on your home page. Only add real ones, in their own words. Hidden while the list is empty.", cards: [
+  reviews: { label: "Reviews", icon: "reviews", shot: "reviews", intro: "Kind words from people you've shot for, shown on your home page. Only add real ones, in their own words. Hidden while the list is empty.", cards: [
     { at: (c) => c.home.reviews, fields: [
       { k: "items", t: "items", l: "Reviews", title: (r) => r.name || r.quote, addLabel: "Add a review", make: () => ({ quote: "", name: "", detail: "" }),
         item: [{ k: "quote", t: "area", l: "What they said" }, { k: "name", t: "text", l: "Who" }, { k: "detail", t: "text", l: "What the job was", ph: "Bike shoot" }] },
@@ -706,55 +721,55 @@ const SECTIONS = {
     ] },
   ] },
   homePage: { label: "Home page", icon: "page", intro: "The sections of your home page below the opening screen.", cards: [
-    { title: "Introduction", at: (c) => c.home.statement, fields: [{ k: "heading", t: "accent", l: "Heading", wide: true }, { k: "lead", t: "area", l: "Paragraph" }, { k: "label", t: "text", l: "Small label" }, { k: "linkLabel", t: "text", l: "Link to About" }] },
-    { title: "Recent shoots", hint: "Turn on \"Featured on the home page\" on a photo to add it here.", at: (c) => c.home.work, fields: [
+    { title: "Introduction", shot: "home-intro", at: (c) => c.home.statement, fields: [{ k: "heading", t: "accent", l: "Heading", wide: true }, { k: "lead", t: "area", l: "Paragraph" }, { k: "label", t: "text", l: "Small label" }, { k: "linkLabel", t: "text", l: "Link to About" }] },
+    { title: "Recent shoots", shot: "home-work", hint: "Turn on \"Featured on the home page\" on a photo to add it here.", at: (c) => c.home.work, fields: [
       { k: "features", t: "items", l: "Featured photos", title: (f) => f.title, thumb: (f) => (photoById(f.photo) || {}).thumb, addLabel: "Add one",
         make: () => ({ photo: (state.content.photos[0] || {}).id || "", tag: "", title: "", text: "", linkLabel: "See more", category: "" }),
         item: [{ k: "photo", t: "photo", l: "Photo" }, { k: "title", t: "text", l: "Title" }, { k: "tag", t: "text", l: "Tag on the photo" }, { k: "text", t: "area", l: "One line about it" }, { k: "linkLabel", t: "text", l: "Link wording" }, { k: "category", t: "select", l: "Link opens Photos showing", options: categoryOptions }] },
       { k: "heading", t: "accent", l: "Heading" }, { k: "label", t: "text", l: "Small label" }, { k: "linkLabel", t: "text", l: "Link to Photos" },
     ] },
-    { title: "Moving banner", at: (c) => c.home, fields: [{ k: "marquee", t: "lines", l: "Words" }] },
-    { title: "Videos strip", at: (c) => c.home.videos, fields: [{ k: "heading", t: "accent", l: "Heading" }, { k: "label", t: "text", l: "Small label" }, { k: "linkLabel", t: "text", l: "Link to Videos" }] },
-    { title: "What I shoot", hint: "Five cards fill the grid neatly.", at: (c) => c.home.services, fields: [
+    { title: "Moving banner", shot: "home-marquee", at: (c) => c.home, fields: [{ k: "marquee", t: "lines", l: "Words" }] },
+    { title: "Videos strip", shot: "home-videos", at: (c) => c.home.videos, fields: [{ k: "heading", t: "accent", l: "Heading" }, { k: "label", t: "text", l: "Small label" }, { k: "linkLabel", t: "text", l: "Link to Videos" }] },
+    { title: "What I shoot", shot: "home-services", hint: "Five cards fill the grid neatly.", at: (c) => c.home.services, fields: [
       { k: "cards", t: "items", l: "Cards", title: (it) => it.title, thumb: (it) => it.image, addLabel: "Add a card", make: () => ({ image: "", alt: "", title: "", text: "", service: "", category: "" }),
         item: [{ k: "image", t: "image", l: "Picture" }, { k: "title", t: "text", l: "Title" }, { k: "text", t: "area", l: "One line about it" }, { k: "alt", t: "text", l: "Describe the picture", wide: true }, { k: "service", t: "select", l: "Services link goes to", options: serviceOptions }, { k: "category", t: "select", l: "Photos link shows", options: categoryOptions }] },
       { k: "heading", t: "accent", l: "Heading" }, { k: "label", t: "text", l: "Small label" },
     ] },
-    { title: "Closing banner", at: (c) => c.home.cta, fields: cta.fields },
+    { title: "Closing banner", shot: "home-cta", at: (c) => c.home.cta, fields: cta.fields },
     { title: "Google", at: (c) => c.home, fields: seo },
   ] },
-  photosPage: { label: "Photos page", icon: "page", intro: "The wording on your Photos page, and its filter buttons.", cards: [
+  photosPage: { label: "Photos page", icon: "page", shot: "photos-page", intro: "The wording on your Photos page, and its filter buttons.", cards: [
     { title: "Filter buttons", hint: "Pick a photo's categories when you edit it.", at: (c) => c, fields: [
       { k: "categories", t: "items", l: "Categories", title: (it) => it.label, addLabel: "Add a category", make: () => { const label = prompt("Name of the new category"); return label ? { key: slug(label) || uid("c"), label } : null; }, item: [{ k: "label", t: "text", l: "Name" }] },
     ] },
     { title: "Wording", at: (c) => c.photosPage, fields: [...head3, cta, ...seo] },
   ] },
-  videosPage: { label: "Videos page", icon: "page", intro: "The wording on your Videos page.", cards: [{ title: "Wording", at: (c) => c.videosPage, fields: [...head3, cta, ...seo] }] },
+  videosPage: { label: "Videos page", icon: "page", shot: "videos-page", intro: "The wording on your Videos page.", cards: [{ title: "Wording", at: (c) => c.videosPage, fields: [...head3, cta, ...seo] }] },
   services: { label: "Services page", icon: "page", intro: "What you offer, how it works and common questions. No prices: every service ends in a quote button.", cards: [
-    { title: "Services", at: (c) => c.servicesPage, fields: [
+    { title: "Services", shot: "services-list", at: (c) => c.servicesPage, fields: [
       { k: "blocks", t: "items", l: "Services", title: (b) => b.title, addLabel: "Add a service", make: () => ({ id: uid("s"), title: "", text: "", items: [] }), item: [{ k: "title", t: "text", l: "Name" }, { k: "text", t: "text", l: "One line about it" }, { k: "items", t: "lines", l: "What's included" }] },
       { k: "quoteButton", t: "text", l: "Button under each one" },
     ] },
-    { title: "How it works", at: (c) => c.servicesPage, fields: [
+    { title: "How it works", shot: "services-steps", at: (c) => c.servicesPage, fields: [
       { k: "steps", t: "items", l: "Steps", title: (s) => s.title, addLabel: "Add a step", make: () => ({ title: "", text: "" }), item: [{ k: "title", t: "text", l: "Step", wide: true }, { k: "text", t: "area", l: "What happens" }] },
       { k: "stepsHeading", t: "text", l: "Heading" }, { k: "stepsLabel", t: "text", l: "Small label" },
     ] },
-    { title: "Questions", at: (c) => c.servicesPage, fields: [
+    { title: "Questions", shot: "services-faq", at: (c) => c.servicesPage, fields: [
       { k: "faq", t: "items", l: "Questions", title: (f) => f.q, addLabel: "Add a question", make: () => ({ q: "", a: "" }), item: [{ k: "q", t: "text", l: "Question", wide: true }, { k: "a", t: "area", l: "Answer" }] },
       { k: "faqHeading", t: "text", l: "Heading" }, { k: "faqLabel", t: "text", l: "Small label" },
     ] },
-    { title: "Top of the page", at: (c) => c.servicesPage, fields: [...head3, cta, ...seo] },
+    { title: "Top of the page", shot: "services-top", at: (c) => c.servicesPage, fields: [...head3, cta, ...seo] },
   ] },
-  about: { label: "About page", icon: "page", intro: "Who's behind the camera.", cards: [
+  about: { label: "About page", icon: "page", shot: "about-top", intro: "Who's behind the camera.", cards: [
     { title: "Your picture", at: (c) => c.aboutPage.portrait, fields: [
       { k: "image", t: "image", l: "Picture" }, { k: "alt", t: "text", l: "Describe the picture", wide: true }, { k: "credit", t: "text", l: "Credit", help: "If someone else took it. Leave empty to hide." },
       { k: "shape", t: "select", l: "Frame", options: () => [{ value: "", label: "Square" }, { value: "tall", label: "Tall" }] },
     ] },
     { title: "Your story", at: (c) => c.aboutPage, fields: [{ k: "storyHeading", t: "text", l: "Heading", wide: true }, { k: "lead", t: "area", l: "First paragraph" }, { k: "body", t: "area", l: "Second paragraph" }, { k: "linkLabel", t: "text", l: "Link to Contact" }] },
-    { title: "Photos and tags", at: (c) => c.aboutPage, fields: [{ k: "trio", t: "photos", l: "Row of photos", help: "Three works best." }, { k: "chips", t: "lines", l: "Tags" }, { k: "chipsLabel", t: "text", l: "Label above the tags" }] },
+    { title: "Photos and tags", shot: "about-photos", at: (c) => c.aboutPage, fields: [{ k: "trio", t: "photos", l: "Row of photos", help: "Three works best." }, { k: "chips", t: "lines", l: "Tags" }, { k: "chipsLabel", t: "text", l: "Label above the tags" }] },
     { title: "Top of the page", at: (c) => c.aboutPage, fields: [{ k: "label", t: "text", l: "Small label" }, { k: "heading", t: "accent", l: "Heading" }, cta, ...seo] },
   ] },
-  contact: { label: "Contact page", icon: "page", intro: "The wording around your enquiry form. Messages people send show up under Messages.", cards: [
+  contact: { label: "Contact page", icon: "page", shot: "contact-page", intro: "The wording around your enquiry form. Messages people send show up under Messages.", cards: [
     { title: "Wording", at: (c) => c.contactPage, fields: [
       ...head3, { k: "options", t: "lines", l: "Choices in the “What is it?” menu" }, { k: "messagePlaceholder", t: "text", l: "Hint inside the message box", wide: true },
       { k: "submitLabel", t: "text", l: "Send button" }, { k: "note", t: "text", l: "Line under the form", help: "The word Instagram becomes a link." },
@@ -763,10 +778,10 @@ const SECTIONS = {
     ] },
   ] },
   site: { label: "Site details", icon: "site", intro: "Your name, how people reach you, and the bits that appear on every page.", cards: [
-    { title: "How people reach you", hint: "Leave email or phone empty and it isn't shown.", at: (c) => c.site, fields: [
+    { title: "How people reach you", shot: "site-footer", hint: "Leave email or phone empty and it isn't shown.", at: (c) => c.site, fields: [
       { k: "instagram", t: "text", l: "Instagram", help: "Without the @." }, { k: "email", t: "text", l: "Email" }, { k: "phone", t: "text", l: "Phone" }, { k: "location", t: "text", l: "Where you are", help: "One word or two, shown in the phone menu." },
     ] },
-    { title: "Name and logo", at: (c) => c.site, fields: [
+    { title: "Name and logo", shot: "site-nav", at: (c) => c.site, fields: [
       { k: "name", t: "text", l: "Business name" }, { k: "logoMain", t: "text", l: "Logo word", help: "The Old English word at the top left." }, { k: "logoTag", t: "text", l: "Small word beside it" },
       { k: "navCta", t: "text", l: "Menu button" }, { k: "footerText", t: "area", l: "Line in the footer" },
     ] },
@@ -799,7 +814,7 @@ function moreScreen(view) {
 }
 function sectionScreen(view, id) {
   const s = SECTIONS[id];
-  put(view, h("h1", { class: "title" }, s.label), h("p", { class: "intro" }, s.intro), s.cards.map((c) => card(c.title, c.hint, fieldsEl(c.fields, c.at(state.content)))));
+  put(view, h("h1", { class: "title" }, s.label), h("p", { class: "intro" }, s.intro), where(s.shot), s.cards.map((c) => card(c.title, c.hint, where(c.shot), fieldsEl(c.fields, c.at(state.content)))));
 }
 
 /* ================================================================== navigation */
@@ -833,10 +848,13 @@ function drawNav() {
   back.replaceChildren(icon("back"));
   back.onclick = () => go(view === "videos" || SECTIONS[view] || META[view] ? "more" : "home");
 }
+let drawn = "";
 function draw() {
   if (!state.content) return;
   const view = current();
   const el = $("#view");
+  const place = view === drawn ? window.scrollY : 0;
+  drawn = view;
   el.replaceChildren();
   drawNav();
   if (view === "home") homeScreen(el);
@@ -844,6 +862,7 @@ function draw() {
   else if (CUSTOM[view]) CUSTOM[view](el);
   else if (SECTIONS[view]) sectionScreen(el, view);
   else homeScreen(el);
+  if (place) window.scrollTo(0, place);
   if (view === "messages") loadMessages().then(() => { if (current() === "messages" && !$("#sheet").open) { el.replaceChildren(); messagesScreen(el); } });
 }
 

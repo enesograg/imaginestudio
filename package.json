@@ -7,7 +7,8 @@
   "scripts": {
     "admin": "node scripts/dev.mjs --open",
     "dev": "node scripts/dev.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "shots": "node scripts/admin-shots.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0"

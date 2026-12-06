@@ -49,11 +49,14 @@ Enquiries are stored one file each under `enquiries/`, encrypted on top of the s
 npm run dev        # the site and the admin on this computer: http://localhost:4173 and /admin
 npm run admin      # the same, and opens the admin in a browser (open-admin.bat does this)
 npm run build      # write dist/
+npm run shots      # retake the pictures the admin shows above its fields (needs Chrome)
 ```
 
 The local server only answers on this computer, so there is no sign-in step. It keeps drafts and uploads in `.local-store/` (git-ignored) and cannot reach the live storage. Its Publish button writes `content/site.json`, moves uploads into `assets/uploads/`, commits those paths and pushes to `main` (`lib/local-publish.mjs`); set `LOCAL_PUBLISH_GIT=off` to stop before the commit. That only changes the live site while nothing has been published from the online admin. After that it is for development, and the local admin says so on its Home screen.
 
 To make a new thing editable: add it to the content, print it in `lib/render.mjs`, and add one line for it to the `SECTIONS` list in `admin/admin.js`.
+
+The admin shows a picture of the matching part of the site above the fields that edit it. Those are plain image files in `admin/shots/`, taken by `scripts/admin-shots.mjs` from the starting content, and named by the `shot` value on a section or card in `SECTIONS`. They do not follow later content changes; run `npm run shots` and commit the result after changing the design. The admin itself uses a white theme with the site's red as its one accent; the public site is unchanged.
 
 ## Copy rules
 

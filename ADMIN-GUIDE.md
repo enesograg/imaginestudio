@@ -27,6 +27,10 @@ Nothing you change is visible to visitors until you press Publish. If you close 
 | **Messages** | What people send through the contact form on your site |
 | **More** | Videos, the opening screen, each page's wording, your contact details, colours, history |
 
+## The pictures above the fields
+
+Most screens under **More** show a small picture of the part of your site that the fields below it change, marked "Where this is on your site". Tap it to see it larger. The pictures were taken when the site was set up, so they will not show your own changes: press **Preview** for that.
+
 ## Adding photos
 
 Tap **+**, then **Photos**, and pick one or many. Straight off the camera or phone is fine: they are resized before they upload. After they upload you get one quick screen per photo to give it a title and categories. New photos go to the front of the Photos page.

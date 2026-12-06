@@ -77,6 +77,12 @@ One line across the very top of every page. Good for news: where you'll be this 
 
 A list on your home page of where people can find you next: when, what, where. It only shows when something is listed, so clear it out when the dates have passed.
 
+## Weddings (More, Weddings)
+
+The weddings and engagements section on your home page: its heading, a line or two, a row of photos and the link to Contact. It starts with three of your existing photos as stand-ins. Add your wedding photos with **+**, then come here, remove the stand-ins and press **Add photos** to pick your own. Three works best. Turn off **Show this section** to hide it.
+
+The matching entry on the Services page is under More, Services page.
+
 ## Reviews (More, Reviews)
 
 Only add real ones, in the client's own words. The section stays hidden while the list is empty.

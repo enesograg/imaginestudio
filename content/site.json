@@ -688,6 +688,18 @@
         }
       ]
     },
+    "weddings": {
+      "show": true,
+      "label": "05 · Weddings",
+      "heading": "Weddings and engagements",
+      "text": "I shoot weddings and engagements as well. Bring the car or the bike into it, or keep it to the two of you.",
+      "photos": [
+        "16",
+        "11",
+        "28"
+      ],
+      "button": "Ask about a date"
+    },
     "upcoming": {
       "label": "Where I’ll be",
       "heading": "Coming up",
@@ -768,6 +780,17 @@
           "Show days and burnouts",
           "Group shots, plus single shots of cars and bikes",
           "A set of photos for your club or event page"
+        ]
+      },
+      {
+        "id": "weddings",
+        "title": "Weddings and engagements",
+        "text": "For couples, with or without a car or bike in the shot.",
+        "items": [
+          "Engagement shoots at a spot you choose",
+          "Photos across the wedding day",
+          "Shots with your car or bike, if you want it in there",
+          "Edited photos, ready to share"
         ]
       },
       {
@@ -876,6 +899,7 @@
       "Cruise or meet",
       "Show or event",
       "Short video",
+      "Wedding or engagement",
       "Something else"
     ],
     "messagePlaceholder": "What you want shot, where, and anything else that helps.",

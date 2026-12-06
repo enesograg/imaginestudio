@@ -51,6 +51,7 @@ const ICONS = {
   notice: '<path d="M4 10v4h3l7 4V6l-7 4zM18 9a4 4 0 0 1 0 6"/>',
   upcoming: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   reviews: '<path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/>',
+  weddings: '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M9 5l1.5-2h3L15 5"/>',
   site: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
   hero: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/>',
   signout: '<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',
@@ -363,6 +364,7 @@ function removePhoto(p) {
   c.photos = c.photos.filter((x) => x !== p);
   setHero(p, false); setFeatured(p, false);
   c.aboutPage.trio = (c.aboutPage.trio || []).filter((id) => id !== p.id);
+  if (c.home.weddings) c.home.weddings.photos = (c.home.weddings.photos || []).filter((id) => id !== p.id);
 }
 function categoryPills(p) {
   return h("div", { class: "pills" }, state.content.categories.map((cat) => {
@@ -687,6 +689,15 @@ const SECTIONS = {
       { k: "heading", t: "accent", l: "Heading" }, { k: "label", t: "text", l: "Small label" },
     ] },
   ] },
+  weddings: { label: "Weddings", icon: "weddings", intro: "The weddings and engagements section on your home page. Swap in your own photos and wording, or switch it off.", cards: [
+    { at: (c) => c.home.weddings, fields: [
+      { k: "show", t: "toggle", l: "Show this section" },
+      { k: "heading", t: "accent", l: "Heading" }, { k: "label", t: "text", l: "Small label" },
+      { k: "text", t: "area", l: "A line or two about it" },
+      { k: "photos", t: "photos", l: "Photos", help: "Three works best." },
+      { k: "button", t: "text", l: "Link to Contact", help: "Leave empty to hide it." },
+    ] },
+  ] },
   reviews: { label: "Reviews", icon: "reviews", intro: "Kind words from people you've shot for, shown on your home page. Only add real ones, in their own words. Hidden while the list is empty.", cards: [
     { at: (c) => c.home.reviews, fields: [
       { k: "items", t: "items", l: "Reviews", title: (r) => r.name || r.quote, addLabel: "Add a review", make: () => ({ quote: "", name: "", detail: "" }),
@@ -770,7 +781,7 @@ const SECTIONS = {
     ] },
   ] },
 };
-const GROUPS = [["Front page", ["hero", "homePage", "notice", "upcoming", "reviews"]], ["Pages", ["photosPage", "videosPage", "services", "about", "contact"]], ["Site", ["site", "look", "history"]]];
+const GROUPS = [["Front page", ["hero", "homePage", "weddings", "notice", "upcoming", "reviews"]], ["Pages", ["photosPage", "videosPage", "services", "about", "contact"]], ["Site", ["site", "look", "history"]]];
 const CUSTOM = {
   photos: photosScreen, videos: videosScreen, messages: messagesScreen, hero: heroScreen, history: historyScreen,
 };
@@ -916,6 +927,7 @@ async function start() {
   c.site.notice = c.site.notice || { show: false, text: "", link: "" };
   c.home.upcoming = c.home.upcoming || { label: "Where I’ll be", heading: "Coming up", items: [] };
   c.home.reviews = c.home.reviews || { label: "Kind words", items: [] };
+  c.home.weddings = c.home.weddings || { show: false, label: "", heading: "Weddings and engagements", text: "", photos: [], button: "Ask about a date" };
   if (JSON.stringify(c) !== state.baseline && !dirty()) state.baseline = JSON.stringify(c);
   try { state.liveVersion = (await (await fetch("/version.json?t=" + Date.now(), { cache: "no-store" })).json()).version; } catch { state.liveVersion = null; }
   await loadMessages();

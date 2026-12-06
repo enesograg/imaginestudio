@@ -27,6 +27,11 @@ const UPLOAD_TYPES = ["image/jpeg", "image/png", "image/webp", "video/mp4", "vid
 const UPLOAD_MAX = 200 * 1024 * 1024;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Content saved before a home page section existed is given that section from the starting content, so it is not lost on the next publish. */
+function withNewSections(content, seed) {
+  if (content && content.home && seed.home) for (const key of ["weddings"]) if (!(key in content.home) && seed.home[key]) content.home[key] = seed.home[key];
+  return content;
+}
 const isSecure = (req) => !/^(localhost|127\.0\.0\.1)(:|$)/.test(String(req.headers.host || ""));
 
 export default async function handler(req, res) {
@@ -64,7 +69,7 @@ export default async function handler(req, res) {
         const live = contentVersion(seed);
         const draft = await latestVersion();
         const useDraft = draft && !draft.published && versionTime(draft.id) > seedModifiedAt();
-        return res.status(200).json({ id: useDraft ? draft.id : live, isDraft: Boolean(useDraft), publishedId: live, content: useDraft ? draft.content : seed });
+        return res.status(200).json({ id: useDraft ? draft.id : live, isDraft: Boolean(useDraft), publishedId: live, content: useDraft ? withNewSections(draft.content, seed) : seed });
       }
       const seed = seedContent();
       const latest = storage === "none" ? null : await latestVersion();
@@ -73,7 +78,7 @@ export default async function handler(req, res) {
         id: latest ? latest.id : contentVersion(seed),
         isDraft: Boolean(latest && !latest.published),
         publishedId: published ? published.id : contentVersion(seed),
-        content: latest ? latest.content : seed,
+        content: latest ? withNewSections(latest.content, seed) : seed,
       });
     }
 

@@ -981,3 +981,6 @@ a.notice-bar:hover { background: var(--accent-hover); }
 
 /* a field people never see or fill in; bots do, which is how the form tells them apart */
 .field.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* --- a row of three photos that stays a row on phones (weddings section on the home page) --- */
+@media (max-width: 700px) { .trio.trio-row { grid-template-columns: repeat(3, 1fr); gap: 8px; } }
